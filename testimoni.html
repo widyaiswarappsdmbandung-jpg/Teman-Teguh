@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teman Teguh - Testimoni</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:radial-gradient(900px 600px at 85% 6%,#e9f8ff,transparent 60%),linear-gradient(160deg,#a9e4ff,#6cc6ff 55%,#4aa8ff);background-attachment:fixed}
+.bub{position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fffbe3 0,#ffe98a 13%,#ffc928 40%,#e29c00 72%,#9c6300 100%);box-shadow:inset -8px -12px 22px rgba(120,70,0,.5),inset 6px 8px 14px rgba(255,255,255,.6),0 18px 28px rgba(20,70,160,.25);animation:fl var(--d,12s) ease-in-out infinite alternate}
+.b1{width:110px;height:110px;left:-30px;top:44%;--d:13s}.b2{width:64px;height:64px;right:3%;top:9%;--d:9s}.b3{width:150px;height:150px;right:-50px;bottom:5%;--d:15s}
+@keyframes fl{to{transform:translateY(-40px)}}
+.top{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a7a;font:800 1.1rem 'Baloo 2',sans-serif;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);padding:6px 18px 6px 10px;border-radius:24px;box-shadow:0 8px 20px rgba(20,70,170,.18);animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+.back img{height:46px;width:auto;filter:drop-shadow(0 4px 8px rgba(90,40,170,.4));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.back:hover img,.back:focus-visible img{transform:rotate(-7deg) scale(1.12)}
+.back .bt{display:block;line-height:1.1}.back .bt b{display:block;font:800 1.1rem/1.1 'Baloo 2',sans-serif}
+.back .bt small{display:block;margin-top:3px;font:700 .62rem/1.25 'Nunito',system-ui,sans-serif;color:#4a5d92;white-space:nowrap}
+.back:hover,.back:focus-visible{animation-play-state:paused}
+@keyframes paket{from{transform:translateY(1px) rotate(-.6deg)}to{transform:translateY(-4px) rotate(.6deg)}}
+.top h1{margin:0;font:800 clamp(1.6rem,4vw,2.6rem) 'Baloo 2',sans-serif;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 20px 44px}
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:20px 24px;border-radius:30px;color:#fff;background:radial-gradient(280px 180px at 0 0,rgba(255,214,90,.35),transparent 70%),linear-gradient(135deg,#0f43dc,#0a2a8f 60%,#071d6b);box-shadow:0 24px 46px rgba(8,40,150,.4),inset 0 0 0 1.5px rgba(255,214,90,.55)}
+.ft{width:108px;height:108px;border-radius:50%;padding:5px;background:conic-gradient(#fff0a8,#f2a900,#fff0a8,#f2a900,#fff0a8);box-shadow:0 10px 22px rgba(0,0,40,.45)}
+.ft div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#3b86ff,#0a2a8f);display:grid;place-items:center;font:800 2.2rem 'Baloo 2',sans-serif;color:#ffd24a}.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h2{margin:0;font:800 clamp(1.3rem,2.6vw,1.9rem)/1.15 'Baloo 2',sans-serif}
+.hero p{margin:4px 0 0;font-weight:700;color:#d7e4ff;font-size:.95rem}
+.rt{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.rt b{font:800 2rem/1 'Baloo 2',sans-serif;color:#ffd24a}.rt span{font-weight:800;font-size:.88rem;color:#ffe9a8}
+.st{color:#ffb020;letter-spacing:2px;font-size:1.05rem}.st i{font-style:normal;color:#d5dff5}
+.btn{border:0;cursor:pointer;font:800 .95rem 'Nunito',sans-serif;color:#fff;border-radius:14px;padding:11px 20px;text-decoration:none;display:inline-block;background:linear-gradient(135deg,#ff5d6c,#ff8a3d);box-shadow:0 8px 18px rgba(255,93,108,.35)}
+.btn.gold{background:linear-gradient(135deg,#fff0a8,#ffc928 60%,#f2a900);color:#5a3500;box-shadow:0 8px 18px rgba(190,120,0,.35)}
+.btn.sm{padding:6px 12px;font-size:.8rem;box-shadow:none}.btn.abu{background:#eaf3ff;color:#0a2a7a;box-shadow:none}.btn.hj{background:linear-gradient(135deg,#34d399,#18c08a);box-shadow:none}.btn[disabled]{opacity:.65;cursor:wait}
+h3.sec{margin:26px 0 12px;font:800 1.5rem 'Baloo 2',sans-serif;display:flex;align-items:center;gap:10px}
+h3.sec::before{content:"";width:8px;height:26px;border-radius:99px;background:linear-gradient(#ffc928,#f2a900)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.vc{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 32px rgba(20,70,170,.22)}
+.vf{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,#dbeeff,#c7e2ff);display:grid;place-items:center}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vf .ph{text-align:center;color:#4a6bb5;font-weight:800;padding:16px}.vf .ph svg{width:54px;height:54px;stroke:#4a6bb5;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.vc .vi{padding:12px 16px 14px}.vc .vi b{display:block;font:800 1.1rem 'Baloo 2',sans-serif}.vc .vi p{margin:2px 0 0;font-size:.88rem;font-weight:600;color:#3d4f86}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:0;cursor:pointer;font:800 .85rem 'Nunito',sans-serif;color:#0a2a7a;background:#fff;border-radius:99px;padding:7px 16px;box-shadow:0 6px 14px rgba(20,70,170,.16)}
+.chip.on{background:linear-gradient(135deg,#0f43dc,#0a2a8f);color:#fff}
+.chip em{font-style:normal;margin-left:6px;background:#ffc928;color:#5a3500;border-radius:99px;padding:0 8px;font-size:.78rem}
+.grid{columns:300px;column-gap:16px}
+.tk{break-inside:avoid;margin:0 0 16px;background:#fff;border-radius:26px;padding:20px 22px 18px;box-shadow:0 14px 32px rgba(20,70,170,.2);position:relative;border-top:6px solid var(--c,#ffc928)}
+.tk::before{content:"\201C";position:absolute;right:18px;top:2px;font:800 4.4rem/1 'Baloo 2',serif;color:color-mix(in srgb,var(--c,#ffc928) 35%,#fff)}
+.tk .hd{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:58px;height:58px;border-radius:50%;padding:3px;background:conic-gradient(#fff0a8,#f2a900,#fff0a8,#f2a900,#fff0a8)}
+.av div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#3b86ff,#0a2a8f);display:grid;place-items:center;font:800 1.15rem 'Baloo 2',sans-serif;color:#ffd24a}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.tk b.n{display:block;font:800 1.05rem/1.2 'Baloo 2',sans-serif}.tk .j{font-size:.8rem;font-weight:700;color:#4a5d92;line-height:1.3}
+.tk .st{margin:10px 0 6px;display:block}
+.tk blockquote{margin:0;font-size:.93rem;line-height:1.65;font-weight:600;color:#26407f;word-break:break-word;white-space:pre-wrap}
+.mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.mt span{background:#eaf3ff;color:#2c5ad8;border-radius:99px;padding:1px 10px;font-size:.74rem;font-weight:800}
+.mt .cn{background:linear-gradient(135deg,#fff0a8,#ffc928);color:#5a3500}
+.msg{padding:20px;font-weight:800;color:#a65f00;background:rgba(255,255,255,.85);border-radius:18px}
+.adm{margin-top:34px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);border-radius:28px;padding:20px 22px}
+.adm h3.sec{margin-top:4px}
+.ar{background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:10px;box-shadow:0 8px 20px rgba(20,70,170,.14);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.ar b{font:800 1rem 'Baloo 2',sans-serif}.ar p{margin:3px 0 0;font-size:.85rem;font-weight:600;color:#3d4f86;word-break:break-word}.ar .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sb{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.72rem;font-weight:800;margin-left:6px;background:#eaf3ff;color:#2c5ad8}.sb.mn{background:#fff0a8;color:#5a3500}.sb.tb{background:#d9f7ec;color:#0b7a55}.sb.tl{background:#ffe1e4;color:#c0283a}
+.vr{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 8px 20px rgba(20,70,170,.14)}
+.vr .g{display:grid;grid-template-columns:1.2fr 2fr 1fr auto;gap:8px;align-items:center}
+.ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,16,70,.6);backdrop-filter:blur(6px)}.ov.on{display:flex}
+.modal{width:min(600px,100%);max-height:95vh;overflow:auto;background:#fff;border-radius:26px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.modal h2{margin:0 0 6px;font:800 1.6rem 'Baloo 2',sans-serif}.modal .sub{margin:0 0 8px;font-size:.85rem;font-weight:700;color:#4a5d92}
+.modal label{display:block;margin:10px 0 4px;font-weight:800;font-size:.86rem}
+input,select,textarea{font:700 .95rem 'Nunito',system-ui,sans-serif;color:#0a2a7a;border:2px solid #cfe2ff;border-radius:14px;padding:10px 14px;background:#fff;max-width:100%}
+.modal input:not([type=checkbox]),.modal select,.modal textarea{width:100%}textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.2)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sr{display:flex;gap:4px}.sr button{border:0;background:none;cursor:pointer;font-size:1.9rem;line-height:1;color:#d5dff5;padding:0 2px;transition:transform .12s}.sr button.on{color:#ffb020}.sr button:hover{transform:scale(1.18)}
+.cnt{font-size:.75rem;font-weight:700;color:#4a5d92;text-align:right}
+.fp{display:flex;align-items:center;gap:12px}.fp .pv{width:64px;height:64px;border-radius:50%;background:#eaf3ff;overflow:hidden;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#4a6bb5;flex:none}.fp .pv img{width:100%;height:100%;object-fit:cover}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.85rem;font-weight:700;line-height:1.45}.ck input{margin-top:3px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{min-height:20px;margin:8px 0 0;font-weight:800;font-size:.9rem;color:#e11d2e}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;max-width:min(92vw,480px);background:#0a2a7a;color:#fff;border-radius:16px;padding:13px 20px;font-weight:800;font-size:.92rem;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.rt{justify-content:center}.r3,.r2{grid-template-columns:1fr}.vr .g{grid-template-columns:1fr}.ar{grid-template-columns:1fr}.ar .ac{justify-content:flex-start}.back .bt small{white-space:normal;max-width:190px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
+<div class="top">
+  <a class="back" href="index.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</small></span></a>
+  <h1>TESTIMONI</h1>
+</div>
+<main>
+  <section class="hero">
+    <div class="ft"><div id="ft"></div></div>
+    <div>
+      <h2 id="hj">Testimoni Alumni Pelatihan</h2>
+      <p id="hs"></p>
+      <div class="rt" id="rt"></div>
+    </div>
+    <button class="btn gold" id="bTulis" type="button">Tulis Testimoni</button>
+  </section>
+
+  <h3 class="sec">Video Testimoni</h3>
+  <section class="vids" id="vids"></section>
+
+  <h3 class="sec">Kata Alumni</h3>
+  <div class="chips" id="chips"></div>
+  <section class="grid" id="grid"></section>
+
+  <section class="adm" id="adm" hidden>
+    <h3 class="sec">Kelola Testimoni</h3>
+    <div class="chips" id="achips"></div>
+    <div style="margin-bottom:12px"><button class="btn gold sm" id="bTambah" type="button">Tambah Testimoni</button></div>
+    <div id="alist"></div>
+    <h3 class="sec">Kelola Video</h3>
+    <div id="vlist"></div>
+  </section>
+</main>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <form class="modal" id="frm" novalidate>
+    <h2 id="mt">Tulis Testimoni</h2>
+    <p class="sub" id="ms">Ceritakan kesan dan manfaat pelatihan yang Anda ikuti. Testimoni ditinjau dahulu sebelum ditampilkan.</p>
+    <label for="nm">Nama</label><input id="nm" maxlength="100" autocomplete="name">
+    <div class="r2"><div><label for="ins">Instansi</label><input id="ins" maxlength="150"></div><div><label for="jab">Jabatan</label><input id="jab" maxlength="120"></div></div>
+    <div class="r3"><div><label for="prg">Program</label><select id="prg"><option value="">-</option></select></div><div><label for="ang">Angkatan</label><input id="ang" maxlength="20"></div><div><label for="thn">Tahun</label><input id="thn" inputmode="numeric" maxlength="4"></div></div>
+    <label>Penilaian</label><div class="sr" id="sr" role="radiogroup" aria-label="Penilaian bintang"></div>
+    <label for="isi">Testimoni</label><textarea id="isi" maxlength="1000"></textarea><div class="cnt" id="cnt"></div>
+    <label>Foto (opsional)</label>
+    <div class="fp"><div class="pv" id="pv">Foto</div><input type="file" id="fil" accept="image/jpeg,image/png,image/webp"></div>
+    <div id="admf" hidden>
+      <div class="r3"><div><label for="sts">Status</label><select id="sts"><option>Menunggu</option><option>Terbit</option><option>Ditolak</option></select></div><div><label for="urt">Urutan tampil</label><input id="urt" type="number" min="1" max="99" placeholder="otomatis"></div><div><label>&nbsp;</label><label class="ck" style="margin:0"><input type="checkbox" id="cnh"> Testimoni contoh</label></div></div>
+    </div>
+    <label class="ck"><input type="checkbox" id="stj"><span id="stjt">Saya menyetujui nama, instansi, foto, dan testimoni saya ditampilkan di aplikasi Teman Teguh.</span></label>
+    <input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn abu" id="bBatal">Batal</button><button type="submit" class="btn" id="bKirim">Kirim</button></div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script src="profil-data.js"></script>
+<script>
+var API_URL = (window.TT_CONFIG && TT_CONFIG.API_URL) || '';
+var P = window.PROFIL || {};
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+var TOKEN = (function () { try { return sessionStorage.getItem('tt_token'); } catch (_) { return null; } })();
+async function api(action, data) {
+  var r, t, j;
+  try {
+    r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, token: TOKEN || undefined, data: data || {} }) });
+    t = await r.text();
+  } catch (e) { throw new Error('Tidak dapat terhubung ke server. Periksa API_URL pada config.js dan koneksi internet.'); }
+  try { j = JSON.parse(t); } catch (e) { throw new Error('Respons server bukan JSON. Pastikan Web App diatur "Anyone" dan URL berakhiran /exec.'); }
+  if (!j.success) throw new Error(j.message || 'Gagal');
+  return j.data;
+}
+function diagnosa(e) {
+  var m = String(e && e.message || e);
+  if (m.indexOf('Aksi tidak dikenal') >= 0) return 'Backend belum versi terbaru. Di Apps Script: Deploy > Manage deployments > ikon pensil > Version: New version > Deploy.';
+  if (m.indexOf('kesalahan pada server') >= 0) return 'Terjadi error di server. Jalankan PASANG_SEMUA lalu cekInstalasi di Apps Script.';
+  return m;
+}
+var tt;
+function toast(pesan) {
+  var t = $('toast');
+  if (!t) { t = el('div', 'toast'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = pesan; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 5200);
+}
+
+var D = null, ADM = null, F = { program: '' }, AF = 'Menunggu', mode = 'kirim', editId = null, nilaiBintang = 0, fotoB64 = '', WARNA = ['#ff5d6c', '#ffb020', '#18c08a', '#8b5cf6', '#3b82f6'];
+function inisial(n) { return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join(''); }
+function foto(id, w) { return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 300); }
+function bintang(n) { var s = el('span', 'st'); s.setAttribute('aria-label', n + ' dari 5 bintang'); s.innerHTML = '★★★★★'.slice(0, n) + '<i>' + '★★★★★'.slice(0, 5 - n) + '</i>'; return s; }
+function avatar(t, ukuran) {
+  var a = el('div', 'av'), d = el('div'); d.textContent = inisial(t.Nama); a.appendChild(d);
+  if (t.FotoID) { var im = new Image(); im.alt = 'Foto ' + t.Nama; im.loading = 'lazy'; im.onload = function () { d.textContent = ''; d.appendChild(im); }; im.src = foto(t.FotoID, ukuran || 200); }
+  return a;
+}
+
+/* ---------- hero ---------- */
+(function () {
+  var ft = $('ft'); ft.textContent = inisial(P.nama || 'TT');
+  if (P.foto) { var im = new Image(); im.alt = 'Foto ' + (P.nama || ''); im.onload = function () { ft.textContent = ''; ft.appendChild(im); }; im.src = P.foto; }
+  $('hs').textContent = P.nama ? 'Kesan dan manfaat pelatihan bersama ' + P.nama : 'Kesan dan manfaat pelatihan dari para alumni';
+})();
+
+function gambarRating() {
+  var r = $('rt'); r.textContent = '';
+  if (D.jumlahAsli > 0) { r.appendChild(el('b', '', String(D.rata).replace('.', ','))); r.appendChild(bintang(Math.round(D.rata))); r.appendChild(el('span', '', 'dari ' + D.jumlahAsli + ' testimoni alumni')); }
+  else if (D.jumlah > 0) r.appendChild(el('span', '', 'Testimoni yang tampil saat ini masih berupa contoh.'));
+  else r.appendChild(el('span', '', 'Jadilah yang pertama menulis testimoni.'));
+}
+
+/* ---------- video ---------- */
+function kartuVideo(v, i) {
+  var c = el('article', 'vc'), f = el('div', 'vf');
+  if (v && v.embed) {
+    var fr = document.createElement('iframe'); fr.src = v.embed; fr.title = v.Judul; fr.loading = 'lazy'; fr.allowFullscreen = true;
+    fr.setAttribute('allow', 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen'); fr.referrerPolicy = 'strict-origin-when-cross-origin'; f.appendChild(fr);
+  } else if (v && v.URL) {
+    var l = el('a', 'btn', 'Buka video'); l.href = v.URL; l.target = '_blank'; l.rel = 'noopener noreferrer'; f.appendChild(l);
+  } else {
+    var ph = el('div', 'ph'); ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>'; ph.appendChild(document.createTextNode('Video segera hadir')); f.appendChild(ph);
+  }
+  c.appendChild(f);
+  var inf = el('div', 'vi'); inf.appendChild(el('b', '', v ? v.Judul : 'Video Testimoni ' + (i + 1))); if (v && v.Deskripsi) inf.appendChild(el('p', '', v.Deskripsi)); c.appendChild(inf);
+  return c;
+}
+function gambarVideo() {
+  var w = $('vids'); w.textContent = '';
+  var n = Math.max(2, D.videos.length);
+  for (var i = 0; i < n; i++) w.appendChild(kartuVideo(D.videos[i], i));
+}
+
+/* ---------- kartu testimoni ---------- */
+function kartu(t, i) {
+  var c = el('article', 'tk'); c.style.setProperty('--c', WARNA[i % 5]);
+  var h = el('div', 'hd'); h.appendChild(avatar(t));
+  var n = el('div'); n.appendChild(el('b', 'n', t.Nama)); var j = [t.Jabatan, t.Instansi].filter(Boolean).join(', '); if (j) n.appendChild(el('div', 'j', j)); h.appendChild(n); c.appendChild(h);
+  c.appendChild(bintang(t.Rating)); c.appendChild(el('blockquote', '', t.Isi));
+  var m = el('div', 'mt');
+  [t.Program, t.Angkatan ? 'Angkatan ' + t.Angkatan : '', t.Tahun ? String(t.Tahun) : ''].filter(Boolean).forEach(function (x) { m.appendChild(el('span', '', x)); });
+  if (t.Contoh) m.appendChild(el('span', 'cn', 'CONTOH'));
+  if (m.childNodes.length) c.appendChild(m);
+  return c;
+}
+function gambarKartu() {
+  var progs = []; D.items.forEach(function (t) { if (t.Program && progs.indexOf(t.Program) < 0) progs.push(t.Program); });
+  var w = $('chips'); w.textContent = '';
+  if (progs.length > 1) [''].concat(progs).forEach(function (p) {
+    var b = el('button', 'chip' + (F.program === p ? ' on' : ''), p || 'Semua'); b.type = 'button'; b.onclick = function () { F.program = p; gambarKartu(); }; w.appendChild(b);
+  });
+  var g = $('grid'); g.textContent = '';
+  var items = D.items.filter(function (t) { return !F.program || t.Program === F.program; });
+  items.forEach(function (t, i) { g.appendChild(kartu(t, i)); });
+  if (!items.length) g.appendChild(el('div', 'msg', 'Belum ada testimoni yang ditampilkan.'));
+}
+
+/* ---------- formulir ---------- */
+function gambarBintang() {
+  var w = $('sr'); w.textContent = '';
+  for (var i = 1; i <= 5; i++) (function (n) {
+    var b = el('button', nilaiBintang >= n ? 'on' : '', '★'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(nilaiBintang === n)); b.setAttribute('aria-label', n + ' bintang');
+    b.onclick = function () { nilaiBintang = n; gambarBintang(); }; w.appendChild(b);
+  })(i);
+}
+function kecilkan(file) {
+  return new Promise(function (ok, no) {
+    var u = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      var S = 480, c = document.createElement('canvas'); c.width = S; c.height = S;
+      var s = Math.min(im.width, im.height), sx = (im.width - s) / 2, sy = (im.height - s) / 2, g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, S, S); g.drawImage(im, sx, sy, s, s, 0, 0, S, S); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); no(new Error('Foto tidak dapat dibaca.')); };
+    im.src = u;
+  });
+}
+function setPv(src) { var p = $('pv'); p.textContent = ''; if (src) { var im = new Image(); im.alt = ''; im.src = src; p.appendChild(im); } else p.textContent = 'Foto'; }
+function hitung() { var n = $('isi').value.length; $('cnt').textContent = n + ' / ' + (D ? D.maksIsi : 1000) + ' karakter (minimal ' + (D ? D.minIsi : 30) + ')'; }
+function bukaForm(m, t) {
+  mode = m; editId = t ? t.ID : null; fotoB64 = ''; $('err').textContent = ''; $('fil').value = '';
+  $('mt').textContent = m === 'kirim' ? 'Tulis Testimoni' : (t ? 'Ubah Testimoni' : 'Tambah Testimoni');
+  $('ms').textContent = m === 'kirim' ? 'Ceritakan kesan dan manfaat pelatihan yang Anda ikuti. Testimoni ditinjau dahulu sebelum ditampilkan.' : 'Diisi oleh Admin. Pastikan persetujuan tampil dari alumni sudah diperoleh.';
+  $('stjt').textContent = m === 'kirim' ? 'Saya menyetujui nama, instansi, foto, dan testimoni saya ditampilkan di aplikasi Teman Teguh.' : 'Persetujuan tampil dari alumni sudah diperoleh';
+  $('admf').hidden = m !== 'admin';
+  $('nm').value = t ? t.Nama : ''; $('ins').value = t ? t.Instansi || '' : ''; $('jab').value = t ? t.Jabatan || '' : ''; $('prg').value = t ? t.Program || '' : '';
+  $('ang').value = t ? t.Angkatan || '' : ''; $('thn').value = t ? t.Tahun || '' : ''; $('isi').value = t ? t.Isi : ''; nilaiBintang = t ? t.Rating : 0;
+  $('sts').value = t ? t.Status : 'Terbit'; $('urt').value = t && t.Urutan ? t.Urutan : ''; $('cnh').checked = t ? !!t.Contoh : false; $('stj').checked = t ? !!t.Setuju : false; $('web').value = '';
+  setPv(''); gambarBintang(); hitung(); $('ov').classList.add('on'); $('nm').focus();
+  if (t && t.AdaFoto && m === 'admin') api('testimoniFoto', { id: t.ID }).then(function (d) { if (editId === t.ID) setPv('data:' + d.tipe + ';base64,' + d.data); }).catch(function () {});
+}
+function tutupForm() { $('ov').classList.remove('on'); }
+$('fil').addEventListener('change', async function () {
+  var f = this.files[0]; if (!f) { fotoB64 = ''; setPv(''); return; }
+  try { fotoB64 = await kecilkan(f); setPv('data:image/jpeg;base64,' + fotoB64); $('err').textContent = ''; } catch (e) { fotoB64 = ''; $('err').textContent = e.message; }
+});
+$('isi').addEventListener('input', hitung);
+$('frm').addEventListener('submit', async function (e) {
+  e.preventDefault(); var err = $('err'), btn = $('bKirim'); err.textContent = '';
+  if (!$('nm').value.trim()) { err.textContent = 'Nama wajib diisi.'; return; }
+  if (!nilaiBintang) { err.textContent = 'Pilih penilaian bintang.'; return; }
+  if ($('isi').value.trim().length < D.minIsi) { err.textContent = 'Testimoni minimal ' + D.minIsi + ' karakter.'; return; }
+  var d = { nama: $('nm').value, instansi: $('ins').value, jabatan: $('jab').value, program: $('prg').value, angkatan: $('ang').value, tahun: $('thn').value, rating: nilaiBintang, isi: $('isi').value, setuju: $('stj').checked };
+  if (fotoB64) d.fotoBase64 = fotoB64;
+  btn.disabled = true;
+  try {
+    if (mode === 'kirim') {
+      if (!d.setuju) throw new Error('Centang persetujuan penayangan terlebih dahulu.');
+      d.website = $('web').value; await api('testimoniKirim', d); tutupForm(); toast('Terima kasih. Testimoni Anda akan ditinjau sebelum ditampilkan.');
+    } else {
+      d.status = $('sts').value; d.contoh = $('cnh').checked; d.urutan = $('urt').value; if (editId) d.id = editId;
+      await api('testimoniSimpan', d); tutupForm(); await muat(); toast('Testimoni disimpan.');
+    }
+  } catch (x) { err.textContent = diagnosa(x); }
+  btn.disabled = false;
+});
+$('bTulis').onclick = function () { bukaForm('kirim'); };
+$('bBatal').onclick = tutupForm;
+$('ov').addEventListener('click', function (x) { if (x.target === $('ov')) tutupForm(); });
+document.addEventListener('keydown', function (x) { if (x.key === 'Escape') tutupForm(); });
+
+/* ---------- panel Admin ---------- */
+function gambarAdmin() {
+  $('adm').hidden = false;
+  var h = ADM.hitung, w = $('achips'); w.textContent = '';
+  [['Menunggu', h.Menunggu], ['Terbit', h.Terbit], ['Ditolak', h.Ditolak], ['Semua', h.Menunggu + h.Terbit + h.Ditolak]].forEach(function (x) {
+    var b = el('button', 'chip' + (AF === x[0] ? ' on' : ''), x[0]); b.type = 'button'; b.appendChild(el('em', '', String(x[1]))); b.onclick = function () { AF = x[0]; gambarAdmin(); }; w.appendChild(b);
+  });
+  var L = $('alist'); L.textContent = '';
+  var items = ADM.items.filter(function (t) { return AF === 'Semua' || t.Status === AF; });
+  if (!items.length) L.appendChild(el('div', 'msg', 'Tidak ada testimoni pada kategori ini.'));
+  items.forEach(function (t) {
+    var r = el('div', 'ar'), k = el('div'), b = el('b', '', t.Nama);
+    var sb = el('span', 'sb ' + (t.Status === 'Menunggu' ? 'mn' : t.Status === 'Terbit' ? 'tb' : 'tl'), t.Status); b.appendChild(sb);
+    if (t.Contoh) b.appendChild(el('span', 'sb', 'Contoh'));
+    k.appendChild(b); k.appendChild(el('p', '', [t.Jabatan, t.Instansi, t.Program, t.Angkatan ? 'Angkatan ' + t.Angkatan : '', t.Tahun].filter(Boolean).join(' · ')));
+    k.appendChild(bintang(t.Rating)); k.appendChild(el('p', '', t.Isi.length > 220 ? t.Isi.slice(0, 220) + '...' : t.Isi));
+    if (!t.Setuju && !t.Contoh) k.appendChild(el('p', '', 'Persetujuan tampil belum ada.'));
+    r.appendChild(k);
+    var a = el('div', 'ac');
+    function tombol(txt, cls, fn) { var x = el('button', 'btn sm ' + cls, txt); x.type = 'button'; x.onclick = fn; a.appendChild(x); }
+    async function ubahStatus(s) { try { await api('testimoniStatus', { id: t.ID, status: s }); await muat(); } catch (e) { alert(diagnosa(e)); } }
+    if (t.Status !== 'Terbit') tombol('Terbitkan', 'hj', function () { ubahStatus('Terbit'); });
+    if (t.Status === 'Terbit') tombol('Tarik', 'abu', function () { ubahStatus('Menunggu'); });
+    if (t.Status === 'Menunggu') tombol('Tolak', 'abu', function () { ubahStatus('Ditolak'); });
+    tombol('Ubah', 'abu', function () { bukaForm('admin', t); });
+    tombol('Hapus', 'abu', function () { if (confirm('Hapus testimoni ini?')) ubahStatus('Arsip'); });
+    r.appendChild(a); L.appendChild(r);
+  });
+  var V = $('vlist'); V.textContent = '';
+  ADM.videos.forEach(function (v) { V.appendChild(barisVideo(v)); });
+  if (ADM.videos.length < 6) V.appendChild(barisVideo(null));
+}
+function barisVideo(v) {
+  var r = el('div', 'vr'), g = el('div', 'g');
+  function inp(ph, val, maks) { var i = el('input'); i.placeholder = ph; i.maxLength = maks; i.value = val || ''; return i; }
+  var j = inp('Judul video', v && v.Judul, 100), u = inp('Tautan YouTube atau Google Drive (https://...)', v && v.URL, 500), s = el('select');
+  ['Draf', 'Terbit'].forEach(function (x) { s.appendChild(el('option', '', x)); }); s.value = v ? v.Status : 'Draf';
+  var b = el('button', 'btn sm', v ? 'Simpan' : 'Tambah'); b.type = 'button';
+  g.appendChild(j); g.appendChild(u); g.appendChild(s); g.appendChild(b); r.appendChild(g);
+  var d = inp('Deskripsi singkat (opsional)', v && v.Deskripsi, 300); d.style.cssText = 'width:100%;margin-top:8px'; r.appendChild(d);
+  var info = el('div', 'cnt'); r.appendChild(info);
+  b.onclick = async function () {
+    b.disabled = true; info.textContent = ''; info.style.color = '';
+    try { var x = { judul: j.value, url: u.value, status: s.value, deskripsi: d.value }; if (v) x.id = v.ID; await api('videoSimpan', x); await muat(); toast('Video disimpan.'); }
+    catch (e) { info.style.color = '#e11d2e'; info.textContent = diagnosa(e); }
+    b.disabled = false;
+  };
+  return r;
+}
+$('bTambah').onclick = function () { bukaForm('admin', null); };
+
+async function muat() {
+  D = await api('testimoniDaftar', {});
+  gambarRating(); gambarVideo(); gambarKartu();
+  if (D.admin) { ADM = await api('testimoniAdminDaftar', {}); gambarAdmin(); } else $('adm').hidden = true;
+}
+
+(async function () {
+  if (!API_URL || API_URL.indexOf('ISI_ID_DEPLOYMENT') >= 0) { $('grid').appendChild(el('div', 'msg', 'Alamat API belum diisi pada config.js.')); $('bTulis').hidden = true; return; }
+  try {
+    var pr = await api('testimoniDaftar', {}); D = pr;
+    pr.program.forEach(function (p) { var o = el('option', '', p); o.value = p; $('prg').appendChild(o); });
+    await muat();
+  } catch (e) { $('grid').textContent = ''; $('grid').appendChild(el('div', 'msg', 'Gagal memuat testimoni: ' + diagnosa(e))); $('bTulis').hidden = true; }
+})();
+</script>
+</body>
+</html>

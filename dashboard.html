@@ -7,6 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:linear-gradient(160deg,#d9f2ff,#a9e4ff 60%,#8bd3ff)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px;background:#fff;box-shadow:0 6px 24px rgba(20,70,170,.18);position:sticky;top:0}
@@ -25,12 +26,17 @@ h2{font:800 1.4rem 'Baloo 2',sans-serif;margin:26px 0 12px}
 .card p{margin:2px 0;font-size:.92rem;color:#3d4f86}
 #info{font-weight:800;color:#a65f00}
 .nv{display:flex;gap:6px;flex-wrap:wrap}.nv a{text-decoration:none;color:#0a2a7a;font-weight:800;font-size:.9rem;padding:7px 14px;border-radius:99px;background:#eaf3ff}.nv a:hover{background:#ffe9a8}
+.brand{animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+.brand .bt{display:block;line-height:1.1}.brand .bt b{display:block;font:800 1.15rem/1.1 'Baloo 2',sans-serif}
+.brand .bt small{display:block;margin-top:2px;font:700 .6rem/1.25 'Nunito',system-ui,sans-serif;color:#4a5d92;white-space:nowrap}
+@media (max-width:640px){.brand .bt small{white-space:normal;max-width:190px}}
+@keyframes paket{from{transform:translateY(1px)}to{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <div class="brand"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span>Teman Teguh</span></div>
-  <nav class="nv"><a href="index.html">Beranda</a><a href="pustaka.html">Pustaka TEGUH</a><a href="pelatihan.html">Pelatihan</a><a href="profil.html">Profil</a></nav>
+  <div class="brand"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</small></span></div>
+  <nav class="nv"><a href="index.html">Beranda</a><a href="pustaka.html">Pustaka TEGUH</a><a href="pelatihan.html">Pelatihan</a><a href="profil.html">Profil</a><a href="testimoni.html">Testimoni</a></nav>
   <div class="me"><span id="nama"></span><em id="peran"></em><button id="keluar" type="button">Keluar</button></div>
 </header>
 <main>

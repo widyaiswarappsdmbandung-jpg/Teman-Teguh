@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teman Teguh - Presensi</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:radial-gradient(900px 600px at 85% 6%,#e9f8ff,transparent 60%),linear-gradient(160deg,#a9e4ff,#6cc6ff 55%,#4aa8ff);background-attachment:fixed}
+.bub{position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fffbe3 0,#ffe98a 13%,#ffc928 40%,#e29c00 72%,#9c6300 100%);box-shadow:inset -8px -12px 22px rgba(120,70,0,.5),inset 6px 8px 14px rgba(255,255,255,.6),0 18px 28px rgba(20,70,160,.25);animation:fl var(--d,12s) ease-in-out infinite alternate}
+.b1{width:110px;height:110px;left:-30px;top:44%;--d:13s}.b2{width:64px;height:64px;right:3%;top:9%;--d:9s}.b3{width:150px;height:150px;right:-50px;bottom:5%;--d:15s}
+@keyframes fl{to{transform:translateY(-40px)}}
+.top{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a7a;font:800 1.1rem 'Baloo 2',sans-serif;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);padding:6px 18px 6px 10px;border-radius:24px;box-shadow:0 8px 20px rgba(20,70,170,.18);animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+.back img{height:46px;width:auto;filter:drop-shadow(0 4px 8px rgba(90,40,170,.4));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.back:hover img,.back:focus-visible img{transform:rotate(-7deg) scale(1.12)}
+.back .bt{display:block;line-height:1.1}.back .bt b{display:block;font:800 1.1rem/1.1 'Baloo 2',sans-serif}
+.back .bt small{display:block;margin-top:3px;font:700 .62rem/1.25 'Nunito',system-ui,sans-serif;color:#4a5d92;white-space:nowrap}
+.back:hover,.back:focus-visible{animation-play-state:paused}
+@keyframes paket{from{transform:translateY(1px) rotate(-.6deg)}to{transform:translateY(-4px) rotate(.6deg)}}
+.top h1{margin:0;font:800 clamp(1.6rem,4vw,2.6rem) 'Baloo 2',sans-serif;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:14px 20px 44px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.cat{border:0;cursor:pointer;text-align:left;font:inherit;color:#0a2a7a;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:0 12px 28px rgba(20,70,170,.2);border-top:7px solid var(--c);display:flex;gap:12px;align-items:center;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.cat:hover,.cat:focus-visible{transform:translateY(-4px);outline:none}
+.cat.on{background:linear-gradient(160deg,#fff,#fff7da);box-shadow:0 0 0 3px var(--c),0 18px 36px rgba(20,70,170,.3)}
+.cat .ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,#fff)}
+.cat svg{width:26px;height:26px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cat b{display:block;font:800 1.05rem/1.15 'Baloo 2',sans-serif}.cat small{font-weight:800;font-size:.72rem;color:#a65f00}
+.panel{background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border-radius:28px;padding:18px}
+.hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:16px 22px;border-radius:24px;color:#fff;margin-bottom:16px;background:radial-gradient(260px 160px at 0 0,rgba(255,214,90,.35),transparent 70%),linear-gradient(135deg,#0f43dc,#0a2a8f 60%,#071d6b);box-shadow:0 18px 38px rgba(8,40,150,.35),inset 0 0 0 1.5px rgba(255,214,90,.5)}
+.hero h2{margin:0;font:800 1.5rem 'Baloo 2',sans-serif}.hero p{margin:2px 0 0;font-weight:700;color:#d7e4ff;font-size:.9rem}
+.jam{text-align:right}.jam b{display:block;font:800 2rem/1 'Baloo 2',sans-serif;color:#ffd24a;letter-spacing:1px}.jam span{font-size:.85rem;font-weight:800;color:#ffe9a8}
+.sts{display:inline-block;margin-top:6px;border-radius:99px;padding:2px 12px;font-size:.78rem;font-weight:800}.sts.hj{background:#d9f7ec;color:#0b7a55}.sts.mr{background:#ffe1e4;color:#c0283a}
+.card{background:#fff;border-radius:26px;padding:22px 24px;box-shadow:0 14px 32px rgba(20,70,170,.2);max-width:860px;margin:0 auto}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.fg .full{grid-column:1/-1}
+label.l{display:block;margin:0 0 4px;font-weight:800;font-size:.86rem}label.l i{font-style:normal;color:#e11d2e}
+input,select,textarea{font:700 .95rem 'Nunito',system-ui,sans-serif;color:#0a2a7a;border:2px solid #cfe2ff;border-radius:14px;padding:10px 14px;background:#fff;max-width:100%}
+.card input:not([type=checkbox]),.card select{width:100%}
+input:focus,select:focus{outline:none;border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.2)}select:disabled{background:#f1f5ff;color:#8a99c4}
+.hint{margin:3px 0 0;font-size:.74rem;font-weight:700;color:#5b6a94}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;font-weight:700;line-height:1.45;margin-top:10px}.ck input{margin-top:3px;width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{min-height:22px;margin:10px 0 0;font-weight:800;font-size:.92rem;color:#e11d2e}.err.info{color:#a65f00}
+.hadir{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;border:0;cursor:pointer;color:#fff;font:800 1.3rem 'Baloo 2',sans-serif;padding:14px;border-radius:18px;background:linear-gradient(135deg,#34d399,#18a574);box-shadow:0 12px 26px rgba(24,165,116,.45);transition:transform .15s}
+.hadir:hover{transform:translateY(-2px)}.hadir:active{transform:scale(.98)}.hadir[disabled]{opacity:.6;cursor:not-allowed;transform:none}
+.hadir svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.btn{border:0;cursor:pointer;font:800 .92rem 'Nunito',sans-serif;color:#fff;border-radius:14px;padding:10px 18px;text-decoration:none;display:inline-block;background:linear-gradient(135deg,#ff5d6c,#ff8a3d);box-shadow:0 8px 18px rgba(255,93,108,.35)}
+.btn.gold{background:linear-gradient(135deg,#fff0a8,#ffc928 60%,#f2a900);color:#5a3500;box-shadow:0 8px 18px rgba(190,120,0,.35)}.btn.sm{padding:6px 12px;font-size:.78rem;box-shadow:none}.btn.abu{background:#eaf3ff;color:#0a2a7a;box-shadow:none}.btn.hj{background:linear-gradient(135deg,#34d399,#18a574);box-shadow:none}.btn[disabled]{opacity:.6;cursor:wait}
+.ok{text-align:center;padding:10px 6px}.ok .tk{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#34d399,#18a574);box-shadow:0 14px 30px rgba(24,165,116,.45);animation:muncul .5s cubic-bezier(.3,1.6,.5,1)}
+.ok .tk svg{width:52px;height:52px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.ok .tk.kn{background:linear-gradient(135deg,#ffd24a,#f2a900)}
+@keyframes muncul{from{transform:scale(.3);opacity:0}}
+.ok h2{margin:0;font:800 1.7rem 'Baloo 2',sans-serif}.ok p{margin:6px auto 0;max-width:560px;font-weight:700;color:#26407f;line-height:1.55}
+.ok .rinci{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.ok .rinci span{background:#eaf3ff;color:#2c5ad8;border-radius:99px;padding:3px 14px;font-weight:800;font-size:.85rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}.bar input,.bar select{padding:8px 12px;font-size:.88rem}.sp{flex:1}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.st{background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 10px 24px rgba(20,70,170,.16);border-left:6px solid var(--c)}.st b{display:block;font:800 1.8rem/1.1 'Baloo 2',sans-serif;color:var(--c)}.st span{font-size:.84rem;font-weight:800;color:#3d4f86}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{border:0;cursor:pointer;font:800 .78rem 'Nunito',sans-serif;color:#0a2a7a;background:#fff;border-radius:99px;padding:5px 13px;box-shadow:0 5px 12px rgba(20,70,170,.14)}.chip em{font-style:normal;margin-left:6px;background:#ffc928;color:#5a3500;border-radius:99px;padding:0 7px}
+.tb{overflow:auto;background:#fff;border-radius:20px;box-shadow:0 12px 28px rgba(20,70,170,.18)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th{background:#0a2a8f;color:#fff;text-align:left;padding:10px 12px;font-weight:800;white-space:nowrap;position:sticky;top:0}
+td{padding:8px 12px;border-bottom:1px solid #e6eefc;vertical-align:top;font-weight:700}td.nw{white-space:nowrap}
+.tg{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.7rem;font-weight:800;background:#eaf3ff;color:#2c5ad8}.tg.hj{background:#d9f7ec;color:#0b7a55}.tg.kn{background:#fff0a8;color:#5a3500}.tg.ab{background:#e8ecf5;color:#4a5d92}
+.pg{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:14px;box-shadow:0 10px 24px rgba(20,70,170,.16)}.pg h3{margin:0 0 8px;font:800 1.15rem 'Baloo 2',sans-serif}
+.msg{padding:20px;font-weight:800;color:#a65f00;background:rgba(255,255,255,.85);border-radius:18px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;max-width:min(92vw,460px);background:#0a2a7a;color:#fff;border-radius:16px;padding:12px 18px;font-weight:800;font-size:.9rem;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:center}
+@media (max-width:640px){.fg{grid-template-columns:1fr}.card{padding:18px 16px}.jam{text-align:left}.back .bt small{white-space:normal;max-width:190px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
+<div class="top">
+  <a class="back" href="pelatihan.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</small></span></a>
+  <h1>PRESENSI</h1>
+</div>
+<main>
+  <section class="cats" id="cats"></section>
+  <section class="panel" id="panel"></section>
+</main>
+
+<script src="config.js"></script>
+<script>
+var API_URL = (window.TT_CONFIG && TT_CONFIG.API_URL) || '';
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+var TOKEN = (function () { try { return sessionStorage.getItem('tt_token'); } catch (_) { return null; } })();
+async function api(action, data) {
+  var r, t, j;
+  try {
+    r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, token: TOKEN || undefined, data: data || {} }) });
+    t = await r.text();
+  } catch (e) { throw new Error('Tidak dapat terhubung ke server. Periksa API_URL pada config.js dan koneksi internet.'); }
+  try { j = JSON.parse(t); } catch (e) { throw new Error('Respons server bukan JSON. Pastikan Web App diatur "Anyone" dan URL berakhiran /exec.'); }
+  if (!j.success) throw new Error(j.message || 'Gagal');
+  return { data: j.data, pesan: j.message };
+}
+function diagnosa(e) {
+  var m = String(e && e.message || e);
+  if (m.indexOf('Aksi tidak dikenal') >= 0) return 'Backend belum versi terbaru. Di Apps Script: Deploy > Manage deployments > ikon pensil > Version: New version > Deploy.';
+  if (m.indexOf('kesalahan pada server') >= 0) return 'Terjadi error di server. Jalankan PASANG_SEMUA lalu cekInstalasi di Apps Script.';
+  return m;
+}
+var tt;
+function toast(p) { var t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = p; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 4200); }
+function tunggu(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+var INFO = null, TAB = 'hadir', WARNA = ['#18c08a', '#3b82f6', '#8b5cf6'];
+var MENU = [
+  { id: 'hadir', nama: 'Presensi Kehadiran', ikon: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' },
+  { id: 'presensi', nama: 'Daftar Presensi', ikon: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>', ket: 'Pengajar dan Admin' },
+  { id: 'alumni', nama: 'Daftar Alumni', ikon: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5 4.8"/>', ket: 'Pengajar dan Admin' }
+];
+function guru() { return INFO && INFO.guru; }
+function gambarMenu() {
+  var w = $('cats'); w.textContent = '';
+  MENU.forEach(function (m, i) {
+    var b = el('button', 'cat' + (TAB === m.id ? ' on' : '')); b.type = 'button'; b.style.setProperty('--c', WARNA[i]);
+    var ic = el('span', 'ic'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.ikon + '</svg>'; b.appendChild(ic);
+    var d = el('div'); d.appendChild(el('b', '', m.nama)); if (m.ket && !guru()) d.appendChild(el('small', '', 'Khusus ' + m.ket)); b.appendChild(d);
+    b.onclick = function () { TAB = m.id; gambarMenu(); render(); }; w.appendChild(b);
+  });
+}
+function render() { var p = $('panel'); p.textContent = ''; stopJam(); if (TAB === 'hadir') rHadir(p); else if (TAB === 'presensi') rPresensi(p); else rAlumni(p); }
+
+/* ---------- jam WIB ---------- */
+var jamT = null;
+function stopJam() { clearInterval(jamT); jamT = null; }
+function mulaiJam(b, s) {
+  function tik() {
+    var n = new Date();
+    b.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(n).replace(/\./g, ':');
+    s.textContent = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(n) + ' WIB';
+  }
+  tik(); jamT = setInterval(tik, 1000);
+}
+function hariTgl(tgl) { var d = new Date(tgl + 'T12:00:00+07:00'); return isNaN(d) ? tgl : new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+
+/* ---------- TAB 1: Presensi Kehadiran ---------- */
+var KUNCI_SIMPAN = 'tt_presensi_data';
+function rHadir(p) {
+  var hero = el('div', 'hero'), kiri = el('div');
+  kiri.appendChild(el('h2', '', 'Presensi Kehadiran')); kiri.appendChild(el('p', '', 'Isi data diri, lalu tekan HADIR. Anda otomatis terdaftar sebagai alumni pelatihan.'));
+  kiri.appendChild(el('span', 'sts ' + (INFO.buka ? 'hj' : 'mr'), INFO.buka ? 'Presensi dibuka' : 'Presensi ditutup'));
+  var jm = el('div', 'jam'), jb = el('b'), js = el('span'); jm.appendChild(jb); jm.appendChild(js); hero.appendChild(kiri); hero.appendChild(jm); p.appendChild(hero); mulaiJam(jb, js);
+
+  var kartu = el('div', 'card'); p.appendChild(kartu);
+  var f = el('form'); f.noValidate = true; kartu.appendChild(f);
+  var provOpt = '<option value="">Pilih provinsi</option>' + INFO.wilayah.map(function (w, i) { return '<option value="' + i + '">' + w.nama.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</option>'; }).join('');
+  var progOpt = '<option value="">Pilih program</option>' + INFO.program.map(function (x) { return '<option>' + x.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</option>'; }).join('');
+  f.innerHTML =
+    '<div class="fg">' +
+    '<div class="full"><label class="l" for="nm">Nama Lengkap dengan Gelar <i>*</i></label><input id="nm" maxlength="120" autocomplete="name" placeholder="Contoh: Dr. Ahmad Fauzi, S.Sos., M.Si."></div>' +
+    '<div><label class="l" for="ins">Instansi <i>*</i></label><input id="ins" maxlength="150" placeholder="Contoh: Pemerintah Kabupaten Bandung"></div>' +
+    '<div><label class="l" for="jab">Jabatan <i>*</i></label><input id="jab" maxlength="120" placeholder="Contoh: Kepala Seksi"></div>' +
+    '<div><label class="l" for="prv">Provinsi <i>*</i></label><select id="prv">' + provOpt + '</select></div>' +
+    '<div><label class="l" for="kab">Wilayah (Kabupaten/Kota) <i>*</i></label><select id="kab" disabled><option value="">Pilih provinsi dahulu</option></select></div>' +
+    '<div><label class="l" for="prg">Program Pelatihan <i>*</i></label><select id="prg">' + progOpt + '</select></div>' +
+    '<div><label class="l" for="kls">Kelas / Angkatan <i>*</i></label><input id="kls" maxlength="40" placeholder="Contoh: Angkatan I"></div>' +
+    '<div><label class="l" for="nip">NIP <i>*</i></label><input id="nip" inputmode="numeric" maxlength="25" placeholder="18 digit tanpa spasi"></div>' +
+    '<div><label class="l" for="wa">No. WhatsApp <i>*</i></label><input id="wa" type="tel" maxlength="20" placeholder="Contoh: 08123456789"></div>' +
+    '<div class="full"><label class="l" for="eml">Alamat Email <i>*</i></label><input id="eml" type="email" maxlength="120" autocomplete="email" placeholder="nama@instansi.go.id"></div>' +
+    (INFO.kodeWajib ? '<div class="full"><label class="l" for="kod">Kode Presensi <i>*</i></label><input id="kod" maxlength="20" autocomplete="off" placeholder="Kode dari pengajar"><p class="hint">Kode diumumkan oleh pengajar di kelas.</p></div>' : '') +
+    '</div>' +
+    '<label class="ck"><input type="checkbox" id="stj"><span>Saya setuju nama, instansi, jabatan, dan wilayah saya ditampilkan pada peta Alumni Pelatihan. NIP, nomor WhatsApp, dan email tidak ditampilkan kepada umum.</span></label>' +
+    '<label class="ck"><input type="checkbox" id="ing"><span>Ingat data saya di perangkat ini agar tidak perlu mengetik ulang.</span></label>' +
+    '<input class="hp" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<p class="err" id="err" role="alert"></p>' +
+    '<button class="hadir" id="bH" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>HADIR</button>';
+  var g = function (i) { return f.querySelector('#' + i); };
+  if (!INFO.buka) { g('bH').disabled = true; g('err').className = 'err'; g('err').textContent = 'Presensi sedang ditutup. Hubungi pengajar.'; }
+  g('prv').onchange = function () {
+    var kb = g('kab'); kb.textContent = ''; var w = INFO.wilayah[this.value];
+    if (!w) { kb.disabled = true; kb.appendChild(el('option', '', 'Pilih provinsi dahulu')); kb.firstChild.value = ''; return; }
+    kb.disabled = false; var o0 = el('option', '', 'Pilih kabupaten/kota'); o0.value = ''; kb.appendChild(o0);
+    w.kab.forEach(function (k) { var o = el('option', '', k); o.value = k + ', ' + w.nama; kb.appendChild(o); });
+  };
+  try { var s = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || 'null'); if (s) {
+    ['nm', 'ins', 'jab', 'prg', 'kls', 'nip', 'wa', 'eml'].forEach(function (k) { if (s[k]) g(k).value = s[k]; });
+    if (s.prv !== undefined && s.prv !== '') { g('prv').value = s.prv; g('prv').onchange(); if (s.kab) g('kab').value = s.kab; }
+    g('ing').checked = true; } } catch (_) {}
+
+  f.addEventListener('submit', async function (e) {
+    e.preventDefault(); var er = g('err'), bt = g('bH'); er.className = 'err'; er.textContent = '';
+    var d = { nama: g('nm').value, instansi: g('ins').value, jabatan: g('jab').value, wilayah: g('kab').value, program: g('prg').value, kelas: g('kls').value,
+      nip: g('nip').value, wa: g('wa').value, email: g('eml').value, setuju: g('stj').checked, website: g('web').value };
+    if (INFO.kodeWajib) d.kode = g('kod').value;
+    var kosong = !d.nama.trim() || !d.instansi.trim() || !d.jabatan.trim() || !d.wilayah || !d.program || !d.kelas.trim() || !d.nip.trim() || !d.wa.trim() || !d.email.trim();
+    if (kosong) { er.textContent = 'Semua kolom bertanda * wajib diisi.'; return; }
+    bt.disabled = true;
+    try {
+      var h, ulang = 0;
+      for (;;) {
+        try { h = await api('presensiKirim', d); break; }
+        catch (x) { if (/sibuk/i.test(String(x.message)) && ulang < 3) { ulang++; er.className = 'err info'; er.textContent = 'Server sedang ramai, mencoba lagi...'; await tunggu(1200 + Math.random() * 1800); } else throw x; }
+      }
+      try {
+        if (g('ing').checked) localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ nm: d.nama, ins: d.instansi, jab: d.jabatan, prv: g('prv').value, kab: d.wilayah, prg: d.program, kls: d.kelas, nip: d.nip, wa: d.wa, eml: d.email }));
+        else localStorage.removeItem(KUNCI_SIMPAN);
+      } catch (_) {}
+      sukses(p, kartu, h.data, d);
+    } catch (x) { er.className = 'err'; er.textContent = diagnosa(x); bt.disabled = false; }
+  });
+}
+function sukses(p, kartu, h, d) {
+  stopJam(); kartu.textContent = '';
+  var ok = el('div', 'ok'), tk = el('div', 'tk' + (h.sudah ? ' kn' : ''));
+  tk.innerHTML = h.sudah ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  ok.appendChild(tk);
+  ok.appendChild(el('h2', '', h.sudah ? 'Presensi sudah tercatat' : 'Presensi Berhasil'));
+  var nama = d.nama.trim();
+  ok.appendChild(el('p', '', h.sudah ? 'Anda sudah melakukan presensi hari ini untuk kelas tersebut (tercatat pukul ' + h.waktu + ' WIB).'
+    : 'Terima kasih, ' + nama + '. Kehadiran Anda tercatat pada ' + hariTgl(h.tanggal) + ' pukul ' + h.waktu + ' WIB.'));
+  var r = el('div', 'rinci'); [h.program, 'Kelas / Angkatan ' + h.kelas].forEach(function (x) { r.appendChild(el('span', '', x)); }); ok.appendChild(r);
+  if (!h.sudah) {
+    ok.appendChild(el('p', '', h.alumni === 'baru' ? 'Anda telah terdaftar sebagai alumni pelatihan ' + h.program + '.' : 'Data alumni Anda telah dilengkapi.'));
+    ok.appendChild(el('p', '', h.tampil ? 'Nama Anda tampil pada peta Alumni Pelatihan.' : 'Sesuai pilihan Anda, nama Anda tidak ditampilkan pada peta Alumni Pelatihan.'));
+  }
+  var a = el('div'); a.style.marginTop = '16px';
+  var b1 = el('button', 'btn gold', 'Presensi Lagi'); b1.type = 'button'; b1.onclick = function () { render(); }; a.appendChild(b1); a.appendChild(document.createTextNode(' '));
+  var b2 = el('a', 'btn', 'Lihat Peta Alumni'); b2.href = 'alumni.html'; a.appendChild(b2); ok.appendChild(a); kartu.appendChild(ok);
+}
+
+/* ---------- util tabel & CSV ---------- */
+function csvSel(v) { v = String(v === null || v === undefined ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
+function unduhCSV(nama, kepala, baris) {
+  var teks = '\ufeff' + [kepala].concat(baris).map(function (r) { return r.map(csvSel).join(','); }).join('\r\n');
+  var u = URL.createObjectURL(new Blob([teks], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
+  a.href = u; a.download = nama; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+}
+function tabel(kolom, baris) {
+  var tb = el('div', 'tb'), t = el('table'), h = el('tr'); kolom.forEach(function (k) { h.appendChild(el('th', '', k)); });
+  var th = el('thead'); th.appendChild(h); t.appendChild(th); var b = el('tbody'); baris.forEach(function (r) { b.appendChild(r); }); t.appendChild(b); tb.appendChild(t); return tb;
+}
+function sel(opsi, awal) { var s = el('select'); var o = el('option', '', awal); o.value = ''; s.appendChild(o); opsi.forEach(function (x) { var e = el('option', '', x); e.value = x; s.appendChild(e); }); return s; }
+function duaLangkah(btn, aksi) {
+  var siap = false, tmr;
+  btn.onclick = function () {
+    if (!siap) { siap = true; btn.textContent = 'Yakin?'; btn.className = 'btn sm'; tmr = setTimeout(function () { siap = false; btn.textContent = 'Hapus'; btn.className = 'btn sm abu'; }, 3000); return; }
+    clearTimeout(tmr); btn.disabled = true; aksi();
+  };
+}
+function pesanLogin(p, teks) {
+  p.appendChild(el('div', 'msg', teks));
+  var a = el('a', 'btn', 'Masuk'); a.href = 'index.html'; p.appendChild(a);
+}
+
+/* ---------- TAB 2: Daftar Presensi ---------- */
+function rPresensi(p) {
+  if (!guru()) { pesanLogin(p, 'Daftar presensi hanya dapat dilihat oleh Pengajar dan Admin. Silakan masuk terlebih dahulu.'); return; }
+  var pg = el('div', 'pg'); pg.appendChild(el('h3', '', 'Pengaturan Presensi'));
+  var br = el('div', 'bar'), tog = el('button', 'btn sm ' + (INFO.buka ? 'hj' : ''), INFO.buka ? 'Presensi: DIBUKA' : 'Presensi: DITUTUP'); tog.type = 'button';
+  var kd = el('input'); kd.placeholder = 'Kode presensi (opsional)'; kd.maxLength = 20; kd.value = INFO.kode || ''; kd.style.maxWidth = '220px';
+  var sv = el('button', 'btn sm', 'Simpan Kode'); sv.type = 'button';
+  tog.onclick = async function () { try { var r = await api('presensiPengaturan', { buka: !INFO.buka }); INFO.buka = r.data.buka; gambarMenu(); render(); toast(INFO.buka ? 'Presensi dibuka.' : 'Presensi ditutup.'); } catch (e) { toast(diagnosa(e)); } };
+  sv.onclick = async function () { try { var r = await api('presensiPengaturan', { kode: kd.value }); INFO.kode = r.data.kode; INFO.kodeWajib = !!r.data.kode; toast(r.data.kode ? 'Kode disimpan: ' + r.data.kode : 'Kode dihapus. Presensi tanpa kode.'); } catch (e) { toast(diagnosa(e)); } };
+  br.appendChild(tog); br.appendChild(kd); br.appendChild(sv); pg.appendChild(br); pg.appendChild(el('p', 'hint', 'Umumkan kode kepada peserta di kelas. Kosongkan kode jika presensi tidak memakai kode.')); p.appendChild(pg);
+
+  var bar = el('div', 'bar'), tg = el('input'); tg.type = 'date';
+  var pr = sel(INFO.program, 'Semua Program'), kl = el('input'); kl.placeholder = 'Kelas / Angkatan'; kl.style.maxWidth = '150px';
+  var q = el('input'); q.type = 'search'; q.placeholder = 'Cari nama, instansi, atau NIP'; q.style.flex = '1'; q.style.minWidth = '160px';
+  var cs = el('button', 'btn sm gold', 'Unduh CSV'); cs.type = 'button';
+  [tg, pr, kl, q].forEach(function (x) { bar.appendChild(x); }); bar.appendChild(cs); p.appendChild(bar);
+  var chips = el('div', 'chips'), info = el('p', 'hint'), box = el('div'); p.appendChild(chips); p.appendChild(info); p.appendChild(box);
+  var data = null, tm;
+  async function muat() {
+    box.textContent = ''; box.appendChild(el('div', 'msg', 'Memuat...'));
+    try {
+      var r = await api('kehadiranDaftar', { tanggal: tg.value, program: pr.value, angkatan: kl.value, q: q.value }); data = r.data;
+      chips.textContent = ''; data.ringkas.forEach(function (x) {
+        var c = el('button', 'chip', x.tanggal + ' · ' + x.program + ' · ' + x.angkatan); c.type = 'button'; c.appendChild(el('em', '', String(x.jumlah)));
+        c.onclick = function () { tg.value = x.tanggal; pr.value = x.program; kl.value = x.angkatan; muat(); }; chips.appendChild(c);
+      });
+      info.textContent = 'Menampilkan ' + data.items.length + ' dari ' + data.total + ' presensi (total tercatat ' + data.jumlahSemua + ').';
+      box.textContent = ''; if (!data.items.length) { box.appendChild(el('div', 'msg', 'Belum ada presensi pada pilihan ini.')); return; }
+      var baris = data.items.map(function (x, i) {
+        var tr = el('tr'); tr.appendChild(el('td', 'nw', String(i + 1)));
+        [x.Tanggal + ' ' + (x.Waktu ? new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(x.Waktu)).replace('.', ':') : ''), x.Nama, x.NIP, x.Instansi, x.Jabatan, x.Wilayah, x.Program, x.Kelas, x.WA, x.Email].forEach(function (v, k) { tr.appendChild(el('td', k === 0 || k === 2 || k === 8 ? 'nw' : '', v)); });
+        var a = el('td'); a.appendChild(el('span', 'tg ' + (x.Alumni === 'baru' ? 'hj' : 'kn'), x.Alumni === 'baru' ? 'Alumni baru' : 'Alumni diperbarui')); tr.appendChild(a);
+        var h = el('td'); if (INFO.admin) { var bt = el('button', 'btn sm abu', 'Hapus'); bt.type = 'button'; duaLangkah(bt, async function () { try { await api('kehadiranHapus', { id: x.ID }); toast('Catatan dihapus.'); muat(); } catch (e) { toast(diagnosa(e)); bt.disabled = false; } }); h.appendChild(bt); } tr.appendChild(h); return tr;
+      });
+      box.appendChild(tabel(['No', 'Waktu Hadir', 'Nama', 'NIP', 'Instansi', 'Jabatan', 'Wilayah', 'Program', 'Kelas / Angkatan', 'WhatsApp', 'Email', 'Status', ''], baris));
+    } catch (e) { box.textContent = ''; box.appendChild(el('div', 'msg', diagnosa(e))); }
+  }
+  [tg, pr].forEach(function (x) { x.onchange = muat; }); [kl, q].forEach(function (x) { x.oninput = function () { clearTimeout(tm); tm = setTimeout(muat, 400); }; });
+  cs.onclick = function () {
+    if (!data || !data.items.length) { toast('Tidak ada data untuk diunduh.'); return; }
+    unduhCSV('presensi-' + (tg.value || INFO.tanggal) + '.csv', ['No', 'Tanggal', 'Waktu', 'Nama', 'NIP', 'Instansi', 'Jabatan', 'Wilayah', 'Program', 'Kelas/Angkatan', 'WhatsApp', 'Email', 'Alumni'],
+      data.items.map(function (x, i) { return [i + 1, x.Tanggal, String(x.Waktu).slice(11, 16), x.Nama, x.NIP, x.Instansi, x.Jabatan, x.Wilayah, x.Program, x.Kelas, x.WA, x.Email, x.Alumni]; }));
+  };
+  muat();
+}
+
+/* ---------- TAB 3: Daftar Alumni ---------- */
+function rAlumni(p) {
+  if (!guru()) {
+    p.appendChild(el('div', 'msg', 'Daftar lengkap alumni (termasuk NIP dan nomor WhatsApp) hanya untuk Pengajar dan Admin. Peta dan daftar alumni untuk umum tersedia di menu ALUMNI PELATIHAN.'));
+    var a = el('a', 'btn gold', 'Buka Peta Alumni'); a.href = 'alumni.html'; p.appendChild(a); p.appendChild(document.createTextNode(' '));
+    var m = el('a', 'btn', 'Masuk'); m.href = 'index.html'; p.appendChild(m); return;
+  }
+  var st = el('div', 'stat'); p.appendChild(st);
+  var bar = el('div', 'bar'), pr = sel(INFO.program, 'Semua Program'), kl = el('input'); kl.placeholder = 'Kelas / Angkatan'; kl.style.maxWidth = '150px';
+  var q = el('input'); q.type = 'search'; q.placeholder = 'Cari nama, instansi, atau NIP'; q.style.flex = '1'; q.style.minWidth = '160px';
+  var cs = el('button', 'btn sm gold', 'Unduh CSV'); cs.type = 'button'; [pr, kl, q].forEach(function (x) { bar.appendChild(x); }); bar.appendChild(cs); p.appendChild(bar);
+  var info = el('p', 'hint'), box = el('div'); p.appendChild(info); p.appendChild(box);
+  var data = null, tm;
+  async function muat() {
+    box.textContent = ''; box.appendChild(el('div', 'msg', 'Memuat...'));
+    try {
+      var r = await api('alumniAdminDaftar', { program: pr.value, angkatan: kl.value, q: q.value }); data = r.data;
+      st.textContent = ''; [['#ff5d6c', data.jumlahSemua, 'Total alumni'], ['#18c08a', data.valid, 'Data valid'], ['#3b82f6', data.total, 'Hasil filter']].forEach(function (x) { var c = el('div', 'st'); c.style.setProperty('--c', x[0]); c.appendChild(el('b', '', String(x[1]))); c.appendChild(el('span', '', x[2])); st.appendChild(c); });
+      info.textContent = 'Menampilkan ' + data.items.length + ' dari ' + data.total + ' alumni.'; box.textContent = '';
+      if (!data.items.length) { box.appendChild(el('div', 'msg', 'Belum ada alumni pada pilihan ini.')); return; }
+      var baris = data.items.map(function (x, i) {
+        var tr = el('tr'); tr.appendChild(el('td', 'nw', String(i + 1)));
+        [x.Nama, x.NIP, x.Instansi, x.Jabatan, x.Wilayah, x.Program, x.Angkatan, String(x.Tahun || ''), x.WA].forEach(function (v, k) { tr.appendChild(el('td', k === 1 || k === 8 ? 'nw' : '', v)); });
+        var s = el('td'); s.appendChild(el('span', 'tg ' + (x.Lengkap ? 'hj' : 'kn'), x.Lengkap ? 'VALID' : 'Belum lengkap')); if (x.Tampil) { s.appendChild(document.createTextNode(' ')); s.appendChild(el('span', 'tg', 'Di peta')); } tr.appendChild(s);
+        var h = el('td'); if (INFO.admin) { var bt = el('button', 'btn sm abu', 'Hapus'); bt.type = 'button'; duaLangkah(bt, async function () { try { await api('alumniArsip', { baris: x.Baris, nama: x.Nama }); toast('Alumni dikeluarkan dari daftar.'); muat(); } catch (e) { toast(diagnosa(e)); bt.disabled = false; } }); h.appendChild(bt); } tr.appendChild(h); return tr;
+      });
+      box.appendChild(tabel(['No', 'Nama', 'NIP', 'Instansi', 'Jabatan', 'Wilayah', 'Program', 'Angkatan', 'Tahun', 'WhatsApp', 'Status', ''], baris));
+    } catch (e) { box.textContent = ''; box.appendChild(el('div', 'msg', diagnosa(e))); }
+  }
+  pr.onchange = muat; [kl, q].forEach(function (x) { x.oninput = function () { clearTimeout(tm); tm = setTimeout(muat, 400); }; });
+  cs.onclick = function () {
+    if (!data || !data.items.length) { toast('Tidak ada data untuk diunduh.'); return; }
+    unduhCSV('alumni-' + INFO.tanggal + '.csv', ['No', 'Nama', 'NIP', 'Instansi', 'Jabatan', 'Wilayah', 'Program', 'Angkatan', 'Tahun', 'WhatsApp', 'Status'],
+      data.items.map(function (x, i) { return [i + 1, x.Nama, x.NIP, x.Instansi, x.Jabatan, x.Wilayah, x.Program, x.Angkatan, x.Tahun, x.WA, x.Lengkap ? 'VALID' : 'Belum lengkap']; }));
+  };
+  muat();
+}
+
+(async function () {
+  var P = $('panel');
+  if (!API_URL || API_URL.indexOf('ISI_ID_DEPLOYMENT') >= 0) { P.appendChild(el('div', 'msg', 'Alamat API belum diisi pada config.js.')); return; }
+  try { INFO = (await api('presensiInfo', {})).data; gambarMenu(); render(); }
+  catch (e) { P.appendChild(el('div', 'msg', 'Gagal memuat presensi: ' + diagnosa(e))); }
+})();
+</script>
+</body>
+</html>

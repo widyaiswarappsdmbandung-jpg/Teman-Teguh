@@ -5,78 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teman Teguh - Pelatihan</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:radial-gradient(900px 600px at 85% 8%,#e9f8ff,transparent 60%),linear-gradient(160deg,#a9e4ff,#6cc6ff 55%,#4aa8ff);background-attachment:fixed}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:radial-gradient(900px 600px at 85% 8%,#e9f8ff,transparent 60%),linear-gradient(160deg,#a9e4ff,#6cc6ff 55%,#4aa8ff);background-attachment:fixed;overflow-x:hidden}
 .bub{position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fffbe3 0,#ffe98a 13%,#ffc928 40%,#e29c00 72%,#9c6300 100%);box-shadow:inset -8px -12px 22px rgba(120,70,0,.5),inset 6px 8px 14px rgba(255,255,255,.6),0 18px 28px rgba(20,70,160,.25);animation:fl var(--d,12s) ease-in-out infinite alternate}
-.b1{width:110px;height:110px;left:-30px;top:40%;--d:13s}.b2{width:64px;height:64px;right:3%;top:10%;--d:9s}.b3{width:150px;height:150px;right:-50px;bottom:6%;--d:15s}
+.b1{width:120px;height:120px;left:-30px;top:35%;--d:13s}.b2{width:70px;height:70px;right:5%;top:9%;--d:9s}.b3{width:160px;height:160px;right:-50px;bottom:6%;--d:15s}.b4{width:54px;height:54px;left:12%;bottom:8%;--d:8s}
 @keyframes fl{to{transform:translateY(-40px)}}
-.top{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.back{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a7a;font:800 1.1rem 'Baloo 2',sans-serif;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);padding:6px 18px 6px 10px;border-radius:24px;box-shadow:0 8px 20px rgba(20,70,170,.18);animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+.top{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a7a;font:800 1.1rem 'Baloo 2',sans-serif;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);padding:6px 16px 6px 8px;border-radius:99px;box-shadow:0 8px 20px rgba(20,70,170,.18)}
 .back img{height:46px;width:auto;border-radius:0;filter:drop-shadow(0 4px 8px rgba(90,40,170,.4));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .back:hover img,.back:focus-visible img{transform:rotate(-7deg) scale(1.12)}
+.top h1{margin:0;font:800 clamp(1.8rem,4.5vw,3rem) 'Baloo 2',sans-serif;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:26px 20px 50px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.m{display:flex;align-items:center;gap:20px;text-decoration:none;color:#0a2a7a;background:linear-gradient(160deg,#fff,#eef5ff);border-radius:34px;padding:24px 26px;min-height:170px;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 45%,transparent),0 22px 44px rgba(3,20,90,.28);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.m:hover,.m:focus-visible{transform:translateY(-6px) scale(1.02);box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 60%,transparent),0 28px 54px rgba(3,20,90,.36);outline:none}
+.ic{flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:inset 0 -6px 12px color-mix(in srgb,var(--c) 25%,transparent)}
+.ic svg{width:46px;height:46px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m b{display:block;font:800 clamp(1.25rem,2.6vw,1.7rem)/1.1 'Baloo 2',sans-serif;color:var(--c)}
+.m span{display:block;margin-top:6px;font-weight:700;font-size:.95rem;color:#3d4f86;line-height:1.4}
+.no{position:absolute;margin:-12px 0 0 -8px;background:var(--c);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 1rem 'Baloo 2',sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.m{min-height:130px;padding:18px}.ic{width:70px;height:70px}.ic svg{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.back{border-radius:24px;padding:6px 18px 6px 10px;animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
 .back .bt{display:block;line-height:1.1}
 .back .bt b{display:block;font:800 1.1rem/1.1 'Baloo 2',sans-serif}
 .back .bt small{display:block;margin-top:3px;font:700 .62rem/1.25 'Nunito',system-ui,sans-serif;color:#4a5d92;white-space:nowrap}
+@media (max-width:640px){.back .bt small{white-space:normal;max-width:200px}}
+.back:hover,.back:focus-visible{animation-play-state:paused}
 @keyframes paket{from{transform:translateY(1px) rotate(-.6deg)}to{transform:translateY(-4px) rotate(.6deg)}}
-.top h1{margin:0;font:800 clamp(1.6rem,4vw,2.6rem) 'Baloo 2',sans-serif;text-shadow:0 3px 0 rgba(255,255,255,.7)}
-main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 20px 40px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.menu-card{background:#fff;border-radius:28px;padding:28px;display:flex;align-items:center;gap:22px;cursor:pointer;text-decoration:none;color:#0a2a7a;box-shadow:0 16px 40px rgba(20,70,170,.18);border:3px solid transparent;transition:transform .35s cubic-bezier(.175,.885,.32,1.275),box-shadow .3s}
-.menu-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 56px rgba(20,70,170,.28)}
-.icon-wrap{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
-.icon-wrap i{font-size:34px}
-.icon-wrap .num{position:absolute;top:-4px;left:-4px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 13px 'Baloo 2',sans-serif;color:#fff}
-.info h3{font:800 1.2rem/1.2 'Baloo 2',sans-serif;margin:0 0 6px;letter-spacing:.3px}
-.info p{font:700 .86rem/1.5 'Nunito',sans-serif;color:#5b6a94;margin:0}
-.menu-card.alumni{border-color:rgba(239,83,80,.55)}
-.menu-card.alumni .icon-wrap{background:radial-gradient(circle at 30% 30%,#ffebee,#ffcdd2)}
-.menu-card.alumni i,.menu-card.alumni .num,.menu-card.alumni h3{color:#ef5350}
-.menu-card.alumni .num{background:#ef5350;color:#fff}
-.menu-card.belajar{border-color:rgba(38,166,154,.55)}
-.menu-card.belajar .icon-wrap{background:radial-gradient(circle at 30% 30%,#e0f2f1,#b2dfdb)}
-.menu-card.belajar i,.menu-card.belajar .num,.menu-card.belajar h3{color:#26a69a}
-.menu-card.belajar .num{background:#26a69a;color:#fff}
-.menu-card.coaching{border-color:rgba(255,167,38,.55)}
-.menu-card.coaching .icon-wrap{background:radial-gradient(circle at 30% 30%,#fff3e0,#ffe0b2)}
-.menu-card.coaching i,.menu-card.coaching .num,.menu-card.coaching h3{color:#ffa726}
-.menu-card.coaching .num{background:#ffa726;color:#fff}
-.menu-card.profesi{border-color:rgba(126,87,194,.55)}
-.menu-card.profesi .icon-wrap{background:radial-gradient(circle at 30% 30%,#ede7f6,#d1c4e9)}
-.menu-card.profesi i,.menu-card.profesi .num,.menu-card.profesi h3{color:#7e57c2}
-.menu-card.profesi .num{background:#7e57c2;color:#fff}
-@media (max-width:700px){.grid{grid-template-columns:1fr}.icon-wrap{width:68px;height:68px}.icon-wrap i{font-size:28px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
-<div class="top">
-  <a class="back" href="index.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</small></span></a>
-  <h1>PELATIHAN</h1>
-</div>
+<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i>
+<div class="top"><a class="back" href="index.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</small></span></a><h1>PELATIHAN</h1></div>
 <main>
-  <div class="grid">
-    <a class="menu-card alumni" href="peta-alumni.html">
-      <div class="icon-wrap"><span class="num">1</span><i class="fas fa-map-marker-alt"></i></div>
-      <div class="info"><h3>ALUMNI PELATIHAN</h3><p>Peta dan data alumni pelatihan di seluruh Indonesia</p></div>
-    </a>
-    <a class="menu-card belajar" href="pustaka.html?ruang=Pustaka">
-      <div class="icon-wrap"><span class="num">2</span><i class="fas fa-book-open"></i></div>
-      <div class="info"><h3>PEMBELAJARAN</h3><p>Lihat tugas, unggah tugas, reviu tugas, dan lihat nilai</p></div>
-    </a>
-    <a class="menu-card coaching" href="pustaka.html?ruang=Coaching">
-      <div class="icon-wrap"><span class="num">3</span><i class="fas fa-users"></i></div>
-      <div class="info"><h3>COACHING &amp; MENTORING</h3><p>SK, produk, social learning, dan Gallery TCM</p></div>
-    </a>
-    <a class="menu-card profesi" href="pustaka.html?ruang=Profesi">
-      <div class="icon-wrap"><span class="num">4</span><i class="fas fa-briefcase"></i></div>
-      <div class="info"><h3>PENGEMBANGAN PROFESI</h3><p>Bukti penjaminan mutu, pemagangan, pengabdian masyarakat, tim kerja, dan analisis kebutuhan pelatihan</p></div>
-    </a>
-  </div>
+  <nav class="grid" aria-label="Sub menu Pelatihan">
+    <a class="m" href="alumni.html" style="--c:#ff5d6c"><i class="no">1</i>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+      <div><b>ALUMNI PELATIHAN</b><span>Peta dan data alumni pelatihan di seluruh Indonesia</span></div></a>
+    <a class="m" href="pembelajaran.html" style="--c:#18c08a"><i class="no">2</i>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3.5A1.5 1.5 0 0 1 2 16.5z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h6.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></div>
+      <div><b>PEMBELAJARAN</b><span>Lihat tugas, unggah tugas, reviu tugas, dan lihat nilai</span></div></a>
+    <a class="m" href="pustaka.html?ruang=Coaching" style="--c:#ffb020"><i class="no">3</i>
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5 4.8"/></svg></div>
+      <div><b>COACHING &amp; MENTORING</b><span>SK, produk, social learning, dan Gallery TCM</span></div></a>
+    <a class="m" href="pustaka.html?ruang=Profesi" style="--c:#8b5cf6"><i class="no">4</i>
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+      <div><b>PENGEMBANGAN PROFESI</b><span>Bukti penjaminan mutu, pemagangan, pengabdian masyarakat, tim kerja, dan analisis kebutuhan pelatihan</span></div></a>
+  </nav>
 </main>
 </body>
 </html>

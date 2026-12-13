@@ -178,6 +178,12 @@ function gambarKat() {
     g.appendChild(ik); g.appendChild(el('b', '', 'GALLERY TCM')); g.appendChild(el('small', '', 'Foto proses Teaching, Coaching, dan Mentoring'));
     w.appendChild(g);
   }
+  if (RUANG === 'Pustaka') {
+    var t = el('a', 'cat'); t.href = 'testimoni.html'; t.style.setProperty('--c', '#8b5cf6'); t.style.textDecoration = 'none';
+    var ik2 = el('span', 'ic'); ik2.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/><path d="M2 13v3M22 13v3"/></svg>';
+    t.appendChild(ik2); t.appendChild(el('b', '', 'TESTIMONI')); t.appendChild(el('small', '', 'Kesan, video, dan kata alumni pelatihan'));
+    w.appendChild(t);
+  }
   $('bSemua').hidden = !S.kat;
 }
 

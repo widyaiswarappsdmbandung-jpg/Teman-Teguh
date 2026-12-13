@@ -1,237 +1,268 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Teman Teguh - Presensi</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#16307a; --ink:#33415c; --muted:#5c6b84;
-  --card:rgba(255,255,255,.94); --radius:28px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;min-height:100vh;
-  background:linear-gradient(160deg,#cdeaff 0%,#8ecdf7 45%,#5fb2ef 100%);
-  overflow-x:hidden}
+:root{--bg1:#0b3fd1;--bg2:#1f7bff;--bg3:#073099;--lime:#c6f432;--ink:#12204a;--card:#fff;--muted:#5b6a94;--coral:#ff5d6c;--amber:#ffb020;--mint:#18c08a;--violet:#8b5cf6;--sky:#3b82f6;--royal:#1d4ed8;--field:#f1f5ff;--line:#d8e1ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#14214d;--ink:#eef2ff;--muted:#a9b6e6;--field:#0e1a42;--line:#2b3b78}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;background:radial-gradient(900px 600px at 78% 45%,#e9f8ff,transparent 62%),linear-gradient(160deg,#a9e4ff 0%,#6cc6ff 45%,#4aa8ff 100%);background-color:#6cc6ff;overflow-x:hidden;position:relative}
 
-/* ===== BOLA EMAS BERGRADASI MELAYANG ===== */
-.balls{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.ball{position:absolute;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#fff3c4 0%,#fdd835 25%,#f9a825 55%,#ef6c00 100%);
-  box-shadow:0 10px 30px rgba(230,126,0,.35),inset -8px -12px 24px rgba(191,54,12,.45),inset 8px 10px 18px rgba(255,255,255,.55);
-  animation:floaty ease-in-out infinite alternate}
-.ball::after{content:'';position:absolute;top:14%;left:20%;width:28%;height:20%;
-  background:radial-gradient(ellipse,rgba(255,255,255,.85),transparent 70%);border-radius:50%}
-.ball:nth-child(1){width:110px;height:110px;top:6%;right:4%;animation-duration:7s}
-.ball:nth-child(2){width:150px;height:150px;top:38%;left:-60px;animation-duration:9s;animation-delay:-2s}
-.ball:nth-child(3){width:70px;height:70px;top:70%;right:8%;animation-duration:6s;animation-delay:-4s}
-.ball:nth-child(4){width:95px;height:95px;bottom:-30px;left:12%;animation-duration:8s;animation-delay:-1s}
-.ball:nth-child(5){width:55px;height:55px;top:22%;left:28%;animation-duration:5s;animation-delay:-3s}
-.ball:nth-child(6){width:130px;height:130px;bottom:6%;right:-40px;animation-duration:10s;animation-delay:-5s}
-@keyframes floaty{from{transform:translateY(0) rotate(0)}to{transform:translateY(-38px) rotate(12deg)}}
+/* ===== BOLA EMAS (identik index.html) ===== */
+.bub{position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fffbe3 0,#ffe98a 13%,#ffc928 40%,#e29c00 72%,#9c6300 100%);box-shadow:inset -10px -14px 26px rgba(120,70,0,.5),inset 8px 10px 18px rgba(255,255,255,.6),0 22px 34px rgba(20,70,160,.28);animation:fl var(--d,12s) ease-in-out infinite alternate}
+.bub::after{content:"";position:absolute;left:20%;top:13%;width:30%;height:19%;border-radius:50%;background:rgba(255,255,255,.85);filter:blur(2px);transform:rotate(-30deg)}
+.b1{width:150px;height:150px;left:-40px;top:14%;--d:13s;--x:30px}
+.b2{width:74px;height:74px;left:40%;top:8%;--d:9s;--x:-20px}
+.b3{width:230px;height:230px;right:-70px;top:-60px;--d:16s;--x:-26px}
+.b4{width:120px;height:120px;right:7%;bottom:12%;--d:11s;--x:24px}
+.b5{width:52px;height:52px;left:9%;bottom:20%;--d:8s;--x:18px}
+.b6{width:96px;height:96px;left:46%;bottom:4%;--d:14s;--x:-30px}
+@keyframes fl{0%{transform:translate(0,0)}100%{transform:translate(var(--x,20px),-46px)}}
 
-/* ===== HEADER ===== */
-.wrap{position:relative;z-index:2;max-width:1150px;margin:0 auto;padding:26px 22px 70px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:30px}
-.brand{display:flex;align-items:center;gap:14px;background:var(--card);
-  border-radius:22px;padding:12px 26px 12px 14px;box-shadow:0 8px 24px rgba(22,48,122,.12)}
-.logo{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#7c4dff,#448aff 40%,#18ffff 70%,#ff8a65);
-  color:#fff;font-weight:900;font-size:20px;transform:rotate(-6deg);box-shadow:0 4px 12px rgba(68,138,255,.35)}
-.brand h1{font-size:19px;font-weight:800;color:var(--navy)}
-.brand p{font-size:11px;color:var(--muted)}
-.title{font-size:44px;font-weight:900;color:var(--navy);letter-spacing:3px;
-  text-shadow:2px 2px 0 #fff,4px 6px 10px rgba(22,48,122,.25)}
+/* ===== LAYOUT ===== */
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:30px 22px 60px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:10px 24px 10px 12px;box-shadow:0 14px 30px rgba(8,40,150,.18),inset 0 1px 0 rgba(255,255,255,.6)}
+.brand img{width:54px;height:54px;border-radius:16px;display:block;cursor:pointer;transition:transform .2s;animation:bob 3.2s ease-in-out infinite}
+.brand img:hover{transform:scale(1.06)}
+.brand img.fly{animation:flyUp .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes flyUp{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-26px) scale(1.12) rotate(-6deg)}60%{transform:translateY(-12px) scale(1.05) rotate(4deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+.brand .bt h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.1;margin:0;color:#0a2a7a}
+.brand .bt p{margin:2px 0 0;font-weight:700;font-size:.74rem;color:var(--muted)}
+.title{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:0;color:#0a2a7a;text-shadow:0 3px 0 rgba(255,255,255,.75),0 10px 26px rgba(10,60,160,.25)}
 
 /* ===== KARTU FORM ===== */
-.card{background:var(--card);border:3px solid rgba(22,48,122,.25);border-radius:var(--radius);
-  box-shadow:0 16px 40px rgba(22,48,122,.14);padding:34px;max-width:860px;margin:0 auto;
-  animation:up .5s ease}
-@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.card h2{color:var(--navy);font-size:22px;font-weight:800;text-align:center}
-.card .sub{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 26px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-label{font-size:12.5px;font-weight:600;color:var(--ink)}
-label b{color:#e53935}
-input,select{width:100%;padding:13px 15px;border:2px solid #d7e3f4;border-radius:14px;
-  font:14px 'Poppins';color:var(--ink);background:#fff;outline:none;transition:.25s}
-input:focus,select:focus{border-color:#448aff;box-shadow:0 0 0 4px rgba(68,138,255,.14)}
-input::placeholder{color:#aebfd6}
+.card{background:var(--card);border-radius:30px;padding:30px 30px 26px;box-shadow:0 30px 70px rgba(3,20,90,.28),inset 0 1px 0 rgba(255,255,255,.7);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--mint),var(--sky),var(--violet))}
+.card h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(1.25rem,3vw,1.6rem);margin:6px 0 4px;color:#0a2a7a;display:flex;align-items:center;gap:10px}
+.card h2 svg{width:26px;height:26px;stroke:var(--royal);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sub{margin:0 0 22px;font-weight:700;font-size:.92rem;color:var(--muted)}
 
-.btn-hadir{grid-column:1/-1;margin-top:8px;padding:17px;border:none;border-radius:16px;cursor:pointer;
-  font:800 17px 'Poppins';letter-spacing:2px;color:#fff;
-  background:linear-gradient(135deg,#16307a,#3949ab,#5c6bc0);
-  box-shadow:0 10px 26px rgba(22,48,122,.4);transition:.3s;position:relative;overflow:hidden}
-.btn-hadir::before{content:'';position:absolute;top:0;left:-110%;width:100%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:.5s}
-.btn-hadir:hover::before{left:110%}
-.btn-hadir:hover{transform:translateY(-3px)}
-.btn-hadir:disabled{opacity:.65;cursor:wait;transform:none}
-.spin{display:none;width:20px;height:20px;border:3px solid rgba(255,255,255,.35);
-  border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;margin:0 auto}
-@keyframes sp{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.fld{position:relative}
+.fld.full{grid-column:1/-1}
+.fld label{display:block;font-weight:800;font-size:.82rem;color:var(--ink);margin:0 0 6px 4px}
+.fld label b{color:var(--coral)}
+.fld .wrapin{position:relative}
+.fld svg.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.fld input,.fld select{width:100%;padding:14px 14px 14px 44px;border-radius:16px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:700 1rem 'Nunito',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6a94' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.fld input::placeholder{color:#9fb0d8;font-weight:600}
+.fld input:focus,.fld select:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
 
-/* ===== TOAST & MODAL ===== */
-#toast{position:fixed;top:18px;right:18px;z-index:99;display:flex;flex-direction:column;gap:8px}
-.tt{padding:13px 20px;border-radius:14px;color:#fff;font-weight:600;font-size:13px;
-  box-shadow:0 10px 26px rgba(0,0,0,.2);animation:tin .35s ease;display:flex;gap:8px;align-items:center}
-.tt.ok{background:linear-gradient(135deg,#2e7d32,#43a047)}
-.tt.err{background:linear-gradient(135deg,#c62828,#e53935)}
-@keyframes tin{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}
-.ov{display:none;position:fixed;inset:0;background:rgba(10,25,60,.45);backdrop-filter:blur(4px);
-  z-index:100;align-items:center;justify-content:center}
+.btn-hadir{grid-column:1/-1;margin-top:10px;width:100%;border:0;border-radius:18px;padding:16px;font:800 1.18rem 'Baloo 2',sans-serif;letter-spacing:.5px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#18c08a,#1d4ed8);box-shadow:0 14px 30px rgba(24,192,138,.4);transition:transform .15s,box-shadow .2s,filter .2s;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+.btn-hadir svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn-hadir::before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn-hadir:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(24,192,138,.5)}
+.btn-hadir:hover::before{left:130%}
+.btn-hadir:active{transform:scale(.98)}
+.btn-hadir[disabled]{opacity:.7;cursor:wait}
+.btn-hadir.load::after{content:"";width:16px;height:16px;border:2.5px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== TOAST ===== */
+#toast{position:fixed;top:16px;right:16px;z-index:40;display:flex;flex-direction:column;gap:8px}
+.tt{padding:12px 18px;border-radius:14px;color:#fff;font-weight:800;font-size:.88rem;box-shadow:0 12px 28px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;animation:tin .3s ease;max-width:340px}
+.tt.ok{background:linear-gradient(135deg,#18c08a,#1d4ed8)}
+.tt.err{background:linear-gradient(135deg,#ff5d6c,#ff8a3d)}
+@keyframes tin{from{transform:translateX(80px);opacity:0}to{transform:none;opacity:1}}
+
+/* ===== MODAL SUKSES ===== */
+.ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,16,70,.6);backdrop-filter:blur(6px)}
 .ov.on{display:flex}
-.mdl{background:#fff;border-radius:26px;padding:42px 36px;text-align:center;width:min(92%,380px);
-  animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.chk{width:74px;height:74px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;
-  justify-content:center;font-size:32px;color:#fff;background:linear-gradient(135deg,#2e7d32,#66bb6a);
-  animation:pop .5s .15s backwards}
-.mdl h3{color:#2e7d32;font-size:20px;margin-bottom:6px}
-.mdl p{color:var(--muted);font-size:13px;margin-bottom:20px}
-.mdl button{padding:11px 30px;border:none;border-radius:12px;background:linear-gradient(135deg,#16307a,#3949ab);
-  color:#fff;font:600 14px 'Poppins';cursor:pointer}
-.conf{position:fixed;top:-12px;z-index:101;animation:fall linear forwards}
+.modal{width:min(400px,100%);background:var(--card);color:var(--ink);border-radius:28px;padding:34px 28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:center;position:relative;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:translateY(24px) scale(.94);opacity:0}}
+.modal .top{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--mint),var(--sky),var(--violet));margin:-12px 0 20px}
+.chk{width:78px;height:78px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:conic-gradient(#fff0a8,#f2a900,#fff0a8,#f2a900,#fff0a8);box-shadow:0 10px 22px rgba(0,0,40,.3);animation:chkpop .5s .1s backwards}
+.chk::after{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(145deg,#18c08a,#1d4ed8)}
+.chk svg{position:relative;z-index:1;width:34px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes chkpop{from{transform:scale(0)}55%{transform:scale(1.15)}to{transform:scale(1)}}
+.modal h3{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.5rem;margin:0 0 6px;color:#0a2a7a}
+.modal p{font-weight:700;font-size:.92rem;color:var(--muted);margin:0 0 22px;line-height:1.4}
+.modal button{border:0;border-radius:16px;padding:13px 34px;font:800 1.05rem 'Baloo 2',sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 10px 24px rgba(29,78,216,.4);transition:transform .15s}
+.modal button:active{transform:scale(.97)}
+
+.conf{position:fixed;top:-12px;z-index:35;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 
-@media(max-width:700px){.grid{grid-template-columns:1fr}.title{font-size:30px}.card{padding:24px}}
+@media (max-width:640px){
+.grid{grid-template-columns:1fr}
+.head{justify-content:center;text-align:center}
+.card{padding:24px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-
-<div class="balls"><div class="ball"></div><div class="ball"></div><div class="ball"></div>
-<div class="ball"></div><div class="ball"></div><div class="ball"></div></div>
+<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i><i class="bub b5"></i><i class="bub b6"></i>
 
 <div id="toast"></div>
 
-<div class="ov" id="ov"><div class="mdl">
-  <div class="chk"><i class="fas fa-check"></i></div>
-  <h3>Presensi Berhasil! 🎉</h3>
-  <p id="ovMsg">Kehadiran Anda telah tercatat.</p>
-  <button onclick="document.getElementById('ov').classList.remove('on')">Tutup</button>
-</div></div>
-
-<div class="wrap">
-  <div class="head">
-    <div class="brand">
-      <div class="logo">TG</div>
-      <div><h1>Teman Teguh</h1><p>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</p></div>
-    </div>
-    <div class="title">PRESENSI</div>
-  </div>
-
-  <div class="card">
-    <h2><i class="fas fa-clipboard-check" style="color:#3949ab"></i> Presensi Kehadiran Peserta Pelatihan</h2>
-    <p class="sub">Lengkapi data Anda lalu tekan tombol HADIR</p>
-    <form id="f" onsubmit="hadir(event)">
-      <div class="grid">
-        <div class="field full"><label>Nama Lengkap dengan Gelar <b>*</b></label>
-          <input id="nama" placeholder="Contoh: Dr. H. Ahmad Fauzi, M.Pd." required></div>
-        <div class="field"><label>Instansi <b>*</b></label>
-          <input id="instansi" placeholder="Instansi / Organisasi" required></div>
-        <div class="field"><label>Jabatan <b>*</b></label>
-          <input id="jabatan" placeholder="Jabatan Anda" required></div>
-        <div class="field"><label>Wilayah (Kabupaten/Kota) <b>*</b></label>
-          <select id="wilayah" required><option value="">Memuat wilayah…</option></select></div>
-        <div class="field"><label>Kelas / Angkatan <b>*</b></label>
-          <input id="kelas" list="kelasOpt" placeholder="Kelas / Angkatan" required>
-          <datalist id="kelasOpt">
-            <option value="Latsar CPNS"><option value="PKP"><option value="PKA">
-            <option value="PPUPD"><option value="Prajab Honorer K-2">
-          </datalist></div>
-        <div class="field"><label>NIP <b>*</b></label>
-          <input id="nip" inputmode="numeric" placeholder="18 digit NIP" required></div>
-        <div class="field"><label>No. WhatsApp <b>*</b></label>
-          <input id="whatsapp" inputmode="numeric" placeholder="08xxxxxxxxxx" required></div>
-        <div class="field full"><label>Alamat Email <b>*</b></label>
-          <input id="email" type="email" placeholder="nama@email.com" required></div>
-        <button class="btn-hadir" id="btn">
-          <span id="btxt"><i class="fas fa-check-circle"></i> HADIR</span>
-          <span class="spin" id="spin"></span>
-        </button>
-      </div>
-    </form>
+<div class="ov" id="ov" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="top"></div>
+    <div class="chk"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+    <h3>Presensi Berhasil! 🎉</h3>
+    <p id="ovMsg">Kehadiran Anda telah tercatat.</p>
+    <button type="button" id="ovClose">Tutup</button>
   </div>
 </div>
 
-<script>
-/* ====== GANTI DENGAN URL WEB APP ANDA (akhiran /exec) ====== */
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxCSefLxg0kOcaDRbDQEA0G4jPxwXtljMkNITKOMFkRzVJOxccpevkzgoDrCQ6XuMo/exec';
+<main class="wrap">
+  <div class="head">
+    <div class="brand">
+      <img id="logoBrand" src="logo-teguh.jpg" alt="Logo Teman Teguh" title="Klik saya ✨">
+      <div class="bt"><h1>Teman Teguh</h1><p>Terus Menebar Manfaat, Terus Bergerak dan Bertumbuh</p></div>
+    </div>
+    <h1 class="title">PRESENSI</h1>
+  </div>
 
-// Muat daftar Kabupaten/Kota dari Apps Script (WILAYAH_KAB di Wilayah_Data.gs)
-(async function(){
-  const sel = document.getElementById('wilayah');
-  try{
-    const r = await fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify({ action: 'wilayahKabKota' })
+  <section class="card">
+    <h2><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg>Presensi Kehadiran Peserta Pelatihan</h2>
+    <p class="sub">Lengkapi data Anda lalu tekan tombol HADIR</p>
+
+    <form id="f" onsubmit="hadir(event)" novalidate>
+      <div class="grid">
+        <div class="fld full"><label>Nama Lengkap dengan Gelar <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <input id="nama" placeholder="Contoh: Dr. H. Ahmad Fauzi, M.Pd." maxlength="150" required></div></div>
+
+        <div class="fld"><label>Instansi <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          <input id="instansi" placeholder="Instansi / Organisasi" maxlength="150" required></div></div>
+
+        <div class="fld"><label>Jabatan <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <input id="jabatan" placeholder="Jabatan Anda" maxlength="120" required></div></div>
+
+        <div class="fld"><label>Wilayah (Kabupaten/Kota) <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11a7 7 0 1 0-14 0c0 4.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <select id="wilayah" required><option value="">Memuat wilayah…</option></select></div></div>
+
+        <div class="fld"><label>Kelas / Angkatan <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <input id="kelas" list="kelasOpt" placeholder="Kelas / Angkatan" maxlength="80" required>
+          <datalist id="kelasOpt"><option value="Latsar CPNS"><option value="PKP"><option value="PKA"><option value="PPUPD"><option value="Pra Jabatan Honorer K-2"></datalist></div></div>
+
+        <div class="fld"><label>NIP <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h6M13 14h6"/></svg>
+          <input id="nip" inputmode="numeric" placeholder="18 digit NIP" maxlength="25" required></div></div>
+
+        <div class="fld"><label>No. WhatsApp <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <input id="whatsapp" inputmode="numeric" placeholder="08xxxxxxxxxx" maxlength="16" required></div></div>
+
+        <div class="fld full"><label>Alamat Email <b>*</b></label>
+          <div class="wrapin"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <input id="email" type="email" placeholder="nama@email.com" maxlength="120" required></div></div>
+
+        <button class="btn-hadir" id="btn" type="submit">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>HADIR</span>
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+/* ===== URL Web App Apps Script (akhiran /exec) ===== */
+var API_URL = "https://script.google.com/macros/s/AKfycbxQ2fwEDjUK59_klxcmkGHq2j91DUAfEQy7yUNNd5w/exec";
+
+var $ = function (id) { return document.getElementById(id); };
+
+async function api(action, data) {
+  var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 30000);
+  try {
+    var r = await fetch(API_URL, {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, data: data || {} })
     });
-    // Karena no-cors, response tidak bisa dibaca. Kita pakai fallback GET.
-  }catch(e){}
-  // Fallback: GET tanpa CORS (Apps Script doGet default)
-  try{
-    const r = await fetch(APPS_SCRIPT_URL + '?action=wilayahKabKota');
-    const j = await r.json();
-    if(j.wilayah && j.wilayah.length){
+    var txt = await r.text();
+    try { return JSON.parse(txt); } catch (_) { throw new Error('FORMAT'); }
+  } finally { clearTimeout(t); }
+}
+
+/* Logo melayang saat diklik */
+$('logoBrand').addEventListener('click', function () {
+  this.classList.remove('fly'); void this.offsetWidth; this.classList.add('fly');
+});
+
+/* Muat daftar Kabupaten/Kota dari WILAYAH_KAB */
+(async function () {
+  var sel = $('wilayah');
+  try {
+    var j = await api('wilayahKabKota');
+    if (j.success && j.data && j.data.wilayah && j.data.wilayah.length) {
       sel.innerHTML = '<option value="">-- Pilih Kabupaten/Kota --</option>' +
-        j.wilayah.map(w=>`<option>${w}</option>`).join('');
+        j.data.wilayah.map(function (w) { return '<option>' + w + '</option>'; }).join('');
       return;
     }
-  }catch(e){}
-  // Fallback terakhir: input teks
-  sel.outerHTML = '<input id="wilayah" placeholder="Kabupaten/Kota" required>';
+  } catch (_) {}
+  sel.outerHTML = '<input id="wilayah" placeholder="Kabupaten/Kota" maxlength="100" required>';
 })();
 
-function toast(msg, ok){
-  const d=document.createElement('div');
-  d.className='tt '+(ok?'ok':'err');
-  d.innerHTML=`<i class="fas ${ok?'fa-check-circle':'fa-exclamation-circle'}"></i>${msg}`;
-  document.getElementById('toast').appendChild(d);
-  setTimeout(()=>d.remove(),4200);
+function toast(msg, ok) {
+  var d = document.createElement('div');
+  d.className = 'tt ' + (ok ? 'ok' : 'err');
+  d.textContent = msg;
+  $('toast').appendChild(d);
+  setTimeout(function () { d.remove(); }, 4500);
 }
 
-async function hadir(e){
+async function hadir(e) {
   e.preventDefault();
-  const btn=document.getElementById('btn'), spin=document.getElementById('spin'), btxt=document.getElementById('btxt');
-  const data={
-    action: 'presensiKirim',
-    nama: nama.value, instansi: instansi.value, jabatan: jabatan.value,
-    wilayah: wilayah.value, kelas: kelas.value, nip: nip.value,
-    whatsapp: whatsapp.value, email: email.value
+  var btn = $('btn');
+  var data = {
+    nama: $('nama').value, instansi: $('instansi').value, jabatan: $('jabatan').value,
+    wilayah: $('wilayah').value, kelas: $('kelas').value, nip: $('nip').value,
+    whatsapp: $('whatsapp').value, email: $('email').value
   };
-  btn.disabled=true; spin.style.display='block'; btxt.style.display='none';
-
-  try{
-    // no-cors → response tidak bisa dibaca, tapi data tetap terkirim
-    await fetch(APPS_SCRIPT_URL,{
-      method:'POST', mode:'no-cors',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify(data)
-    });
-    document.getElementById('ovMsg').textContent =
-      `Kehadiran ${data.nama} (${data.kelas}) tercatat pada ${new Date().toLocaleString('id-ID')}.`;
-    document.getElementById('ov').classList.add('on');
-    confetti();
-    document.getElementById('f').reset();
-  }catch(err){
-    toast('Gagal terhubung ke server. Coba lagi.', false);
+  btn.disabled = true; btn.classList.add('load');
+  try {
+    var j = await api('presensiKirim', data);
+    if (j.success) {
+      $('ovMsg').textContent = 'Kehadiran ' + data.nama + ' (' + data.kelas + ') tercatat pada ' +
+        (j.data && j.data.timestamp ? j.data.timestamp : new Date().toLocaleString('id-ID')) + '.';
+      $('ov').classList.add('on');
+      confetti();
+      $('f').reset();
+    } else {
+      toast(j.message || 'Presensi gagal disimpan.', false);
+    }
+  } catch (err) {
+    toast(err.message === 'FORMAT'
+      ? 'Respons server tidak valid. Pastikan Web App "Anyone" & URL /exec.'
+      : 'Tidak dapat terhubung ke server. Coba lagi.', false);
   }
-  btn.disabled=false; spin.style.display='none'; btxt.style.display='inline';
+  btn.disabled = false; btn.classList.remove('load');
 }
 
-function confetti(){
-  const c=['#fdd835','#ef5350','#26a69a','#7e57c2','#ffa726','#42a5f5'];
-  for(let i=0;i<40;i++){const p=document.createElement('div');p.className='conf';
-    p.style.left=Math.random()*100+'vw';p.style.background=c[i%c.length];
-    p.style.width=p.style.height=(6+Math.random()*8)+'px';
-    p.style.animationDuration=(2+Math.random()*2)+'s';p.style.animationDelay=Math.random()*.4+'s';
-    document.body.appendChild(p);setTimeout(()=>p.remove(),4500);}
+$('ovClose').onclick = function () { $('ov').classList.remove('on'); };
+$('ov').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+
+function confetti() {
+  var c = ['#ff5d6c', '#ffb020', '#18c08a', '#3b82f6', '#8b5cf6', '#c6f432'];
+  for (var i = 0; i < 45; i++) {
+    var p = document.createElement('i'); p.className = 'conf';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = c[i % c.length];
+    var s = (6 + Math.random() * 8) + 'px';
+    p.style.width = s; p.style.height = s;
+    p.style.borderRadius = Math.random() > .5 ? '50%' : '3px';
+    p.style.animationDuration = (2 + Math.random() * 2) + 's';
+    p.style.animationDelay = (Math.random() * .4) + 's';
+    document.body.appendChild(p);
+    setTimeout(function (el) { return function () { el.remove(); }; }(p), 4500);
+  }
 }
 </script>
 </body>

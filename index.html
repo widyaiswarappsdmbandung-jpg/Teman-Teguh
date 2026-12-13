@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
-:root{--bg1:#0b3fd1;--bg2:#1f7bff;--bg3:#073099;--lime:#c6f432;--ink:#12204a;--card:#fff;--muted:#5b6a94;--coral:#ff5d6c;--amber:#ffb020;--mint:#18c08a;--violet:#8b5cf6;--sky:#3b82f6;--royal:#1d4ed8;--field:#f1f5ff;--line:#d8e1ff;
+:root{--bg1:#0b3fd1;--bg2:#1f7bff;--bg3:#073099;--lime:#c6f432;--ink:#12204a;--card:#fff;--muted:#5b6a94;--coral:#ff5d6c;--amber:#ffb020;--mint:#18c08a;--violet:#8b5cf6;--sky:#3b82f6;--lilac:#b388ff;--field:#f1f5ff;--line:#d8e1ff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#14214d;--ink:#eef2ff;--muted:#a9b6e6;--field:#0e1a42;--line:#2b3b78}}
 :root[data-theme="dark"]{--card:#14214d;--ink:#eef2ff;--muted:#a9b6e6;--field:#0e1a42;--line:#2b3b78}
@@ -63,7 +63,8 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
 .n-masuk{--c:var(--coral);width:27%;height:27%;left:36.5%;top:0}
 .n-pustaka{--c:var(--amber);width:27%;height:27%;left:1%;top:36.5%}
 .n-latih{--c:var(--mint);width:27%;height:27%;right:1%;top:36.5%}
-.n-presensi{--c:var(--royal);width:27%;height:27%;left:36.5%;bottom:0}
+.n-presensi{--c:var(--lilac);width:27%;height:27%;left:36.5%;bottom:0}
+.n-presensi:hover,.n-presensi:focus-visible{transform:scale(1.18);box-shadow:0 0 0 12px color-mix(in srgb,var(--lilac) 75%,transparent),0 34px 64px rgba(124,58,237,.55);outline:none}
 .n-profil{--c:var(--sky);width:44%;height:44%;left:28%;top:28%;box-shadow:0 0 0 10px rgba(255,255,255,.28),0 0 0 22px rgba(255,255,255,.12),0 30px 60px rgba(3,20,90,.45)}
 .n-profil svg{width:30%;stroke:none;fill:var(--sky)}
 .n-profil em{font-size:clamp(1.2rem,4.4vw,2.2rem);color:#2c4fd8}

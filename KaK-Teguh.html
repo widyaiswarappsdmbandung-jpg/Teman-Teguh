@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teman Teguh - KAK TEGUH</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:#0a2a7a;min-height:100vh;background:radial-gradient(900px 600px at 85% 8%,#e9f8ff,transparent 60%),linear-gradient(160deg,#a9e4ff,#6cc6ff 55%,#4aa8ff);background-attachment:fixed;overflow-x:hidden}
+.bub{position:fixed;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,#fffbe3 0,#ffe98a 13%,#ffc928 40%,#e29c00 72%,#9c6300 100%);box-shadow:inset -8px -12px 22px rgba(120,70,0,.5),inset 6px 8px 14px rgba(255,255,255,.6),0 18px 28px rgba(20,70,160,.25);animation:fl var(--d,12s) ease-in-out infinite alternate}
+.b1{width:110px;height:110px;left:-30px;top:40%;--d:13s}.b2{width:64px;height:64px;right:3%;top:10%;--d:9s}.b3{width:150px;height:150px;right:-50px;bottom:6%;--d:15s}
+@keyframes fl{to{transform:translateY(-40px)}}
+.top{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:16px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0a2a7a;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);padding:6px 18px 6px 10px;border-radius:24px;box-shadow:0 8px 20px rgba(20,70,170,.18);animation:paket 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+.back img{height:46px;width:auto;filter:drop-shadow(0 4px 8px rgba(90,40,170,.4));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.back:hover img{transform:rotate(-7deg) scale(1.12)}
+.back .bt b{display:block;font:800 1.1rem/1.1 'Baloo 2',sans-serif}
+.back .bt small{display:block;margin-top:3px;font:700 .62rem/1.25 'Nunito',sans-serif;color:#4a5d92}
+@keyframes paket{from{transform:translateY(1px) rotate(-.6deg)}to{transform:translateY(-4px) rotate(.6deg)}}
+.top h1{margin:0;font:800 clamp(1.5rem,4vw,2.4rem) 'Baloo 2',sans-serif;text-shadow:0 3px 0 rgba(255,255,255,.7)}
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:16px 20px 50px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-radius:20px;padding:14px 16px;box-shadow:0 12px 28px rgba(20,70,170,.18);margin-bottom:16px}
+.bar label{font:800 .82rem 'Nunito',sans-serif;color:#3d4f86}
+select,input,textarea{font:700 .92rem 'Nunito',sans-serif;color:#0a2a7a;border:2px solid #cfe2ff;border-radius:12px;padding:9px 12px;background:#fff}
+select:focus,input:focus,textarea:focus{outline:none;border-color:#0ea5a4;box-shadow:0 0 0 4px rgba(14,165,164,.18)}
+.btn{border:0;cursor:pointer;font:800 .9rem 'Nunito',sans-serif;color:#fff;border-radius:12px;padding:10px 16px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#0ea5a4,#1d4ed8);box-shadow:0 8px 18px rgba(14,165,164,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,#fff0a8,#ffc928 60%,#f2a900);color:#5a3500}
+.btn.abu{background:#eaf3ff;color:#0a2a7a;box-shadow:none}
+.btn.sm{padding:5px 10px;font-size:.78rem}
+.btn[disabled]{opacity:.6;cursor:wait}
+.card{background:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 16px 36px rgba(20,70,170,.18)}
+.twrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th{background:linear-gradient(135deg,#0a2a8f,#0ea5a4);color:#fff;font:800 .78rem 'Baloo 2',sans-serif;padding:10px 8px;text-align:left;white-space:nowrap}
+td{padding:9px 8px;font-size:.86rem;font-weight:600;color:#12204a;border-bottom:1px solid #edf2ff;vertical-align:top}
+tr:hover td{background:#f4faff}
+.jp{text-align:center;font:800 .95rem 'Baloo 2',sans-serif;color:#0a2a8f}
+.tot td{background:#fff7da;font:800 .9rem 'Baloo 2',sans-serif;color:#5a3500;border-top:2px solid #ffc928}
+.empty{padding:34px;text-align:center;font-weight:800;color:#a65f00}
+.badge{display:inline-block;background:#eaf3ff;color:#2c5ad8;border-radius:99px;padding:1px 10px;font-size:.74rem;font-weight:800}
+.ov{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,16,70,.6);backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.modal{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.modal h2{margin:0 0 14px;font:800 1.5rem 'Baloo 2',sans-serif}
+.f{margin-bottom:10px}
+.f label{display:block;margin:0 0 4px;font-weight:800;font-size:.84rem}
+.f input,.f select,.f textarea{width:100%}
+.f textarea{min-height:56px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.err{min-height:20px;font-weight:800;font-size:.88rem;color:#e11d2e;margin:6px 0}
+@media (max-width:640px){.r2,.r3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
+<div class="top">
+  <a class="back" href="pelatihan.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Kembali ke Pelatihan</small></span></a>
+  <h1>KAK TEGUH</h1>
+</div>
+<main>
+  <div class="bar">
+    <label>Tahun</label>
+    <select id="fThn"></select>
+    <label>Bulan</label>
+    <select id="fBln">
+      <option value="">Semua Bulan</option>
+      <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+      <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+      <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+      <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+    </select>
+    <button class="btn" id="bTambah" type="button" hidden>+ Tambah Kegiatan</button>
+    <button class="btn gold" id="bUnduh" type="button">⬇ Unduh Kartu Kendali</button>
+    <button class="btn abu" id="bCsv" type="button">CSV</button>
+  </div>
+  <div class="card">
+    <div class="twrap"><div id="tabel"><div class="empty">Memuat data...</div></div></div>
+  </div>
+  <p style="margin-top:12px;font-size:.8rem;font-weight:700;color:#24407f;opacity:.85">
+    Data tersimpan di Google Spreadsheet (sheet <b>Kak_Jadwal</b>). Tambah/edit/hapus hanya untuk Admin &amp; Pengajar yang sudah masuk.
+  </p>
+</main>
+
+<div class="ov" id="ov">
+  <form class="modal" id="frm" novalidate>
+    <h2 id="mt">Tambah Kegiatan</h2>
+    <div class="r3">
+      <div class="f"><label>Tahun *</label><select id="kThn"></select></div>
+      <div class="f"><label>Bulan *</label><select id="kBln">
+        <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+        <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+        <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+        <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+      </select></div>
+      <div class="f"><label>Jumlah JP *</label><input id="kJP" type="number" min="1" max="500" value="8" required></div>
+    </div>
+    <div class="f"><label>Kegiatan *</label>
+      <input id="kKeg" list="kegOpt" placeholder="Pilih / ketik kegiatan baru" maxlength="120" required>
+      <datalist id="kegOpt">
+        <option value="Latsar CPNS"><option value="Orientasi PPPK"><option value="PKP">
+        <option value="PKA"><option value="PPUPD"><option value="Pelatihan Lainnya">
+      </datalist></div>
+    <div class="r2">
+      <div class="f"><label>Kelas / Angkatan</label><input id="kKls" maxlength="80" placeholder="Contoh: PKP Angkatan VI"></div>
+      <div class="f"><label>Kelompok</label><input id="kKlp" maxlength="60" placeholder="Contoh: Kelompok A"></div>
+    </div>
+    <div class="f"><label>Materi yang Diajarkan *</label><textarea id="kMtr" maxlength="300" placeholder="Contoh: Kepemimpinan Pancasila dan Bela Negara" required></textarea></div>
+    <div class="r2">
+      <div class="f"><label>Tanggal Mulai</label><input id="kT1" type="date"></div>
+      <div class="f"><label>Tanggal Selesai</label><input id="kT2" type="date"></div>
+    </div>
+    <div class="f"><label>Tempat Pelaksanaan</label><input id="kTmp" maxlength="150" placeholder="Contoh: Aula BBPKAPDN II Bandung"></div>
+    <div class="f"><label>Keterangan</label><input id="kKet" maxlength="300" placeholder="Opsional"></div>
+    <p class="err" id="err"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button type="button" class="btn abu" id="bBatal">Batal</button>
+      <button type="submit" class="btn" id="bSimpan">Simpan</button>
+    </div>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script>
+var API_URL = (window.TT_CONFIG && TT_CONFIG.API_URL) || '';
+var $ = function (id) { return document.getElementById(id); };
+var NAMA_BULAN = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var TOKEN = null, ROLE = '';
+try { TOKEN = sessionStorage.getItem('tt_token'); ROLE = JSON.parse(sessionStorage.getItem('tt_user') || '{}').Peran || ''; } catch (_) {}
+var boleh = (ROLE === 'Admin' || ROLE === 'Pengajar');
+var DATA = [];
+
+async function api(action, data) {
+  var r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: action, token: TOKEN || undefined, data: data || {} }) });
+  var t = await r.text();
+  var j; try { j = JSON.parse(t); } catch (e) { throw new Error('Respons server bukan JSON. Deploy ulang Apps Script (New version).'); }
+  if (!j.success) throw new Error(j.message || 'Gagal');
+  return j.data;
+}
+
+var thnNow = new Date().getFullYear();
+[$('fThn'), $('kThn')].forEach(function (s) {
+  for (var y = thnNow - 2; y <= thnNow + 2; y++) { var o = document.createElement('option'); o.value = y; o.textContent = y; s.appendChild(o); }
+  s.value = thnNow;
+});
+$('kBln').value = String(new Date().getMonth() + 1);
+
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function fmtTgl(s) { if (!s) return ''; var d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+async function muat() {
+  $('tabel').innerHTML = '<div class="empty">Memuat data...</div>';
+  try {
+    var d = await api('kakDaftar', { tahun: $('fThn').value, bulan: $('fBln').value });
+    DATA = d.items;
+    if (!DATA.length) { $('tabel').innerHTML = '<div class="empty">Belum ada kegiatan pada periode ini.</div>'; return; }
+    var h = '<table><thead><tr><th>No</th><th>Kegiatan</th><th>Kelas / Angkatan</th><th>Kelompok</th><th>Materi</th><th>JP</th><th>Tanggal</th><th>Tempat</th><th>Keterangan</th>' + (boleh ? '<th>Aksi</th>' : '') + '</tr></thead><tbody>';
+    DATA.forEach(function (x) {
+      var tgl = x.Tgl_Mulai ? fmtTgl(x.Tgl_Mulai) + (x.Tgl_Selesai && x.Tgl_Selesai !== x.Tgl_Mulai ? ' – ' + fmtTgl(x.Tgl_Selesai) : '') : '';
+      h += '<tr><td><b>' + x.Nomor + '</b><br><span class="badge">' + NAMA_BULAN[Number(x.Bulan)] + '</span></td>' +
+        '<td><b>' + esc(x.Kegiatan) + '</b></td><td>' + esc(x.Kelas) + '</td><td>' + esc(x.Kelompok) + '</td>' +
+        '<td>' + esc(x.Materi) + '</td><td class="jp">' + x.JP + '</td><td>' + tgl + '</td>' +
+        '<td>' + esc(x.Tempat) + '</td><td>' + esc(x.Keterangan) + '</td>';
+      if (boleh) h += '<td><button class="btn sm abu" data-e="' + x.ID_Kak + '">Ubah</button> <button class="btn sm" style="background:#ff5d6c" data-h="' + x.ID_Kak + '">Hapus</button></td>';
+      h += '</tr>';
+    });
+    h += '<tr class="tot"><td colspan="5">JUMLAH JP</td><td class="jp">' + d.totalJP + '</td><td colspan="' + (boleh ? 4 : 3) + '"></td></tr>';
+    h += '</tbody></table>';
+    $('tabel').innerHTML = h;
+    document.querySelectorAll('[data-e]').forEach(function (b) { b.onclick = function () { bukaForm(DATA.find(function (x) { return x.ID_Kak === b.dataset.e; })); }; });
+    document.querySelectorAll('[data-h]').forEach(function (b) { b.onclick = async function () {
+      if (!confirm('Hapus kegiatan ini dari Kartu Kendali?')) return;
+      try { await api('kakHapus', { id: b.dataset.h }); muat(); } catch (e) { alert(e.message); }
+    }; });
+  } catch (e) { $('tabel').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
+}
+
+var editId = null;
+function bukaForm(it) {
+  editId = it ? it.ID_Kak : null;
+  $('mt').textContent = it ? 'Ubah Kegiatan' : 'Tambah Kegiatan';
+  $('kThn').value = it ? it.Tahun : thnNow;
+  $('kBln').value = it ? it.Bulan : String(new Date().getMonth() + 1);
+  $('kKeg').value = it ? it.Kegiatan : ''; $('kKls').value = it ? it.Kelas : '';
+  $('kKlp').value = it ? it.Kelompok : ''; $('kMtr').value = it ? it.Materi : '';
+  $('kJP').value = it ? it.JP : 8; $('kT1').value = it ? (it.Tgl_Mulai || '') : '';
+  $('kT2').value = it ? (it.Tgl_Selesai || '') : ''; $('kTmp').value = it ? it.Tempat : '';
+  $('kKet').value = it ? it.Keterangan : ''; $('err').textContent = '';
+  $('ov').classList.add('on'); $('kKeg').focus();
+}
+$('bTambah').onclick = function () { bukaForm(null); };
+$('bBatal').onclick = function () { $('ov').classList.remove('on'); };
+$('ov').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+
+$('frm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var btn = $('bSimpan'); btn.disabled = true; $('err').textContent = '';
+  try {
+    await api('kakSimpan', { id: editId || undefined, tahun: Number($('kThn').value), bulan: Number($('kBln').value),
+      jp: $('kJP').value, kegiatan: $('kKeg').value, kelas: $('kKls').value, kelompok: $('kKlp').value,
+      materi: $('kMtr').value, tglMulai: $('kT1').value, tglSelesai: $('kT2').value,
+      tempat: $('kTmp').value, keterangan: $('kKet').value });
+    $('ov').classList.remove('on'); muat();
+  } catch (x) { $('err').textContent = x.message; }
+  btn.disabled = false;
+});
+
+$('fThn').onchange = muat; $('fBln').onchange = muat;
+
+/* ===== UNDUH KARTU KENDALI (cetak / PDF) ===== */
+$('bUnduh').onclick = function () {
+  if (!DATA.length) { alert('Tidak ada data untuk diunduh.'); return; }
+  var byBulan = {};
+  DATA.forEach(function (x) { var k = x.Tahun + '-' + String(x.Bulan).padStart(2, '0'); (byBulan[k] = byBulan[k] || []).push(x); });
+  var keys = Object.keys(byBulan).sort();
+  var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Kartu Kendali - KAK TEGUH</title><style>' +
+    'body{font-family:Calibri,Arial,sans-serif;color:#111;margin:24px}h1{text-align:center;font-size:16pt;margin:0;text-transform:uppercase}' +
+    'h2{text-align:center;font-size:12pt;font-weight:600;margin:2px 0 14px}' +
+    '.id{font-size:10.5pt;line-height:1.5;margin-bottom:12px}.id b{display:inline-block;width:120px}' +
+    'table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #333;padding:5px 6px;vertical-align:top}' +
+    'th{background:#d9e7f7;text-align:center}td.c{text-align:center}' +
+    '.tot td{font-weight:700;background:#fff3cd}' +
+    '.sec{margin-bottom:22px;page-break-inside:avoid}.sec h3{font-size:11pt;margin:0 0 6px}' +
+    '.ttd{margin-top:26px;display:flex;justify-content:flex-end;font-size:10.5pt}' +
+    '.ttd div{text-align:center;width:260px}.ttd .sp{height:64px}' +
+    '@media print{body{margin:10mm}}</style></head><body>' +
+    '<h1>Kartu Kendali Kegiatan</h1><h2>TEMAN TEGUH — Widyaiswara Ahli Madya BBPKAPDN II Kemendagri Bandung</h2>' +
+    '<div class="id"><b>Nama</b> : Teguh Solih Setiyo Wibowo, S.Pd., MPA.<br>' +
+    '<b>Jabatan</b> : Widyaiswara Ahli Madya<br><b>Unit Kerja</b> : BBPKAPDN II Kemendagri Regional Bandung<br>' +
+    '<b>Periode</b> : ' + $('fThn').value + ( $('fBln').value ? ' — ' + NAMA_BULAN[Number($('fBln').value)] : ' — Semua Bulan') + '</div>';
+  keys.forEach(function (k) {
+    var rows = byBulan[k], tot = 0;
+    html += '<div class="sec"><h3>Bulan ' + NAMA_BULAN[Number(k.split('-')[1])] + ' ' + k.split('-')[0] + '</h3>' +
+      '<table><tr><th style="width:28px">No</th><th>Kegiatan</th><th>Kelas / Angkatan</th><th>Kelompok</th><th>Materi</th>' +
+      '<th style="width:36px">JP</th><th style="width:90px">Tanggal</th><th>Tempat</th><th>Keterangan</th></tr>';
+    rows.forEach(function (x) {
+      tot += Number(x.JP || 0);
+      var tgl = x.Tgl_Mulai ? new Date(x.Tgl_Mulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) +
+        (x.Tgl_Selesai && x.Tgl_Selesai !== x.Tgl_Mulai ? ' – ' + new Date(x.Tgl_Selesai).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : '';
+      html += '<tr><td class="c">' + x.Nomor + '</td><td>' + esc(x.Kegiatan) + '</td><td>' + esc(x.Kelas) + '</td>' +
+        '<td class="c">' + esc(x.Kelompok) + '</td><td>' + esc(x.Materi) + '</td><td class="c">' + x.JP + '</td>' +
+        '<td class="c">' + tgl + '</td><td>' + esc(x.Tempat) + '</td><td>' + esc(x.Keterangan) + '</td></tr>';
+    });
+    html += '<tr class="tot"><td colspan="5">Jumlah JP ' + NAMA_BULAN[Number(k.split('-')[1])] + '</td><td class="c">' + tot + '</td><td colspan="3"></td></tr></table></div>';
+  });
+  html += '<div class="ttd"><div>Bandung, ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) +
+    '<div class="sp"></div><b>Teguh Solih Setiyo Wibowo, S.Pd., MPA.</b><br>NIP. 197001011993031002</div></div>' +
+    '<script>window.onload=function(){window.print();}<\/script></body></html>';
+  var w = window.open('', '_blank'); w.document.write(html); w.document.close();
+};
+
+$('bCsv').onclick = function () {
+  if (!DATA.length) { alert('Tidak ada data.'); return; }
+  var baris = ['Nomor;Tahun;Bulan;Kegiatan;Kelas/Angkatan;Kelompok;Materi;JP;Tanggal Mulai;Tanggal Selesai;Tempat;Keterangan'];
+  DATA.forEach(function (x) {
+    baris.push([x.Nomor, x.Tahun, NAMA_BULAN[Number(x.Bulan)], x.Kegiatan, x.Kelas, x.Kelompok, x.Materi,
+      x.JP, x.Tgl_Mulai, x.Tgl_Selesai, x.Tempat, x.Keterangan].map(function (v) { return String(v == null ? '' : v).replace(/;/g, ','); }).join(';'));
+  });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + baris.join('\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'Kak-Teguh-' + $('fThn').value + ( $('fBln').value ? '-' + NAMA_BULAN[Number($('fBln').value)] : '') + '.csv';
+  a.click();
+};
+
+$('bTambah').hidden = !boleh;
+if (!API_URL) { $('tabel').innerHTML = '<div class="empty">API_URL belum diisi pada config.js.</div>'; } else { muat(); }
+</script>
+</body>
+</html>

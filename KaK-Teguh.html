@@ -83,7 +83,7 @@ tr:hover td{background:#f4faff}
     <div class="twrap"><div id="tabel"><div class="empty">Memuat data...</div></div></div>
   </div>
   <p style="margin-top:12px;font-size:.8rem;font-weight:700;color:#24407f;opacity:.85">
-    Data tersimpan di Google Spreadsheet (sheet <b>Kak_Jadwal</b>). Tambah/edit/hapus hanya untuk Admin &amp; Pengajar yang sudah masuk.
+    Data tersimpan di Google Spreadsheet (sheet <b>Kak_Jadwal</b>). Tambah/edit/hapus hanya untuk Admin & Pengajar yang sudah masuk.
   </p>
 </main>
 
@@ -213,7 +213,6 @@ $('frm').addEventListener('submit', async function (e) {
 
 $('fThn').onchange = muat; $('fBln').onchange = muat;
 
-/* ===== UNDUH KARTU KENDALI (cetak / PDF) ===== */
 $('bUnduh').onclick = function () {
   if (!DATA.length) { alert('Tidak ada data untuk diunduh.'); return; }
   var byBulan = {};

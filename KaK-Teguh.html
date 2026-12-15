@@ -56,18 +56,10 @@ tr:hover td{background:#f4faff}
 .f textarea{min-height:56px;resize:vertical}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.r4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 .err{min-height:20px;font-weight:800;font-size:.88rem;color:#e11d2e;margin:6px 0}
-@media (max-width:640px){.r2,.r3,.r4{grid-template-columns:1fr}}
+@media (max-width:640px){.r2,.r3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-
-/* ===== PRINT KARTU KENDALI (F4) ===== */
-@media print{
-  @page{size:215mm 330mm;margin:15mm 18mm 15mm 18mm}
-  body{background:#fff!important}
-  .no-print{display:none!important}
-  #kartuPrint{display:block!important}
-}
+@media print{@page{size:215mm 330mm;margin:15mm 18mm 15mm 18mm}body{background:#fff!important}.no-print{display:none!important}#kartuPrint{display:block!important}}
 #kartuPrint{display:none;font-family:'Times New Roman',serif;color:#000;padding:0}
 #kartuPrint .kk-head{font-weight:700;font-size:14pt;text-align:center;margin-bottom:4pt;text-transform:uppercase}
 #kartuPrint .kk-sub{font-size:11pt;text-align:center;margin:0 0 10pt 0}
@@ -90,7 +82,6 @@ tr:hover td{background:#f4faff}
 <body>
 <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
 
-<!-- AREA CETAK KARTU KENDALI (tersembunyi, muncul saat print) -->
 <div id="kartuPrint"></div>
 
 <div class="top no-print">
@@ -121,7 +112,6 @@ tr:hover td{background:#f4faff}
   </p>
 </main>
 
-<!-- MODAL FORM -->
 <div class="ov no-print" id="ov">
   <form class="modal" id="frm" novalidate>
     <h2 id="mt">Tambah Kegiatan</h2>
@@ -179,7 +169,7 @@ tr:hover td{background:#f4faff}
 
 <script src="config.js"></script>
 <script>
-var API_URL = (window.TT_CONFIG && TT_CONFIG.API_URL) || '';
+var API_URL = (window.TT_CONFIG && TT_CONFIG.API_URL) || 'https://script.google.com/a/widyatama.ac.id/macros/s/AKfycbxQ2fwEDjUK59_klxcmkGHq2j91DUAfEQy7yUNNd5w/exec';
 var $ = function (id) { return document.getElementById(id); };
 var NAMA_BULAN = ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 var TOKEN = null, ROLE = '';
@@ -187,7 +177,6 @@ try { TOKEN = sessionStorage.getItem('tt_token'); ROLE = JSON.parse(sessionStora
 var boleh = (ROLE === 'Admin' || ROLE === 'Pengajar');
 var DATA = [];
 
-/* ===== DATA TANDA TANGAN OTOMATIS ===== */
 var TTD = {
   widyaiswara: { nama: 'TEGUH SOLIH SETIYO WIBOWO, S.Pd., MPA.', nip: '19790710 201402 1 001', jabatan: 'Widyaiswara' },
   kabag:       { nama: 'AHMAD NUR RAHMAN, S.Kom, M.Si', nip: '19840410 200812 1 001', jabatan: 'Plt. Kepala Bagian Tata Usaha' },
@@ -273,10 +262,6 @@ $('frm').addEventListener('submit', async function (e) {
 $('fThn').onchange = muat; $('fBln').onchange = muat;
 $('bTambah').hidden = !boleh;
 
-/* ============================================================
-   FUNGSI UNDUH: WORD/PDF (HTML print F4) + EXCEL
-   ============================================================ */
-
 function buildKartuHTML(tahun, bulan, items) {
   var byKat = { 'Tatap Muka': [], 'Konversi': [] };
   items.forEach(function (x) { (byKat[x.Kategori] = byKat[x.Kategori] || []).push(x); });
@@ -289,15 +274,15 @@ function buildKartuHTML(tahun, bulan, items) {
   function rowsKat(kat, label) {
     var arr = byKat[kat] || [];
     if (!arr.length) return '';
-    var h = '<tr><td class="kat" colspan="9">' + label + '</td></tr>';
+    var h = '<tr><td class="kat" colspan="6">' + label + '</td></tr>';
     arr.forEach(function (x, i) {
-      h += '<tr><td class="c">' + x.Nomor + '.</td><td colspan="3">' + esc(x.Kegiatan) +
+      h += '<tr><td class="c">' + x.Nomor + '.</td><td colspan="2">' + esc(x.Kegiatan) +
         (x.Kelas ? '<br><small>Kelas: ' + esc(x.Kelas) + '</small>' : '') +
         (x.Angkatan ? ' <small>Angkatan ' + esc(x.Angkatan) + '</small>' : '') +
         (x.Kelompok ? ' <small>Kel. ' + esc(x.Kelompok) + '</small>' : '') +
-        '</td><td class="c">' + x.JP + '</td><td class="c">' + esc(x.Tanggal) + '</td><td>' + esc(x.Tempat) + '</td><td colspan="2">' + esc(x.Keterangan) + '</td></tr>';
+        '</td><td class="c">' + x.JP + '</td><td class="c">' + esc(x.Tanggal) + '</td><td>' + esc(x.Tempat) + '</td><td>' + esc(x.Keterangan) + '</td></tr>';
     });
-    h += '<tr class="tot"><td colspan="4">Jumlah ' + label + '</td><td class="c">' + arr.reduce(function(s,x){return s+Number(x.JP||0);},0) + '</td><td colspan="4"></td></tr>';
+    h += '<tr class="tot"><td colspan="3">Jumlah ' + label + '</td><td class="c">' + arr.reduce(function(s,x){return s+Number(x.JP||0);},0) + '</td><td colspan="3"></td></tr>';
     return h;
   }
 
@@ -333,7 +318,6 @@ function buildKartuHTML(tahun, bulan, items) {
     '</div>';
 }
 
-/* --- UNDUH WORD/PDF (via print HTML F4) --- */
 $('bWord').onclick = function () {
   if (!DATA.length) { alert('Tidak ada data untuk diunduh.'); return; }
   var thn = Number($('fThn').value), bln = Number($('fBln').value);
@@ -345,7 +329,6 @@ $('bWord').onclick = function () {
   var w = window.open('', '_blank'); w.document.write(html); w.document.close();
 };
 
-/* --- UNDUH EXCEL --- */
 $('bExcel').onclick = function () {
   if (!DATA.length) { alert('Tidak ada data.'); return; }
   var thn = Number($('fThn').value), bln = Number($('fBln').value);
@@ -354,7 +337,6 @@ $('bExcel').onclick = function () {
   var totTM = byKat['Tatap Muka'].reduce(function(s,x){return s+Number(x.JP||0);},0);
   var totKV = byKat['Konversi'].reduce(function(s,x){return s+Number(x.JP||0);},0);
 
-  // Sheet 1: Rekap Kartu Kendali
   var rekap = [
     ['KARTU KENDALI KEGIATAN WIDYAISWARA'],
     [],
@@ -387,7 +369,6 @@ $('bExcel').onclick = function () {
   rekap.push([TTD.widyaiswara.nama, '', '', '', '', '', TTD.kabag.nama, '', TTD.kepala.nama]);
   rekap.push(['NIP. ' + TTD.widyaiswara.nip, '', '', '', '', '', 'NIP. ' + TTD.kabag.nip, '', 'NIP. ' + TTD.kepala.nip]);
 
-  // Sheet 2: Data mentah
   var mentah = [['ID_Kak','Tahun','Bulan','Nomor','Kategori','Kegiatan','Kelas','Angkatan','Kelompok','JP','Tanggal','Tempat','Keterangan']];
   DATA.forEach(function (x) {
     mentah.push([x.ID_Kak, x.Tahun, x.Bulan, x.Nomor, x.Kategori, x.Kegiatan, x.Kelas, x.Angkatan, x.Kelompok, x.JP, x.Tanggal, x.Tempat, x.Keterangan]);
@@ -397,7 +378,6 @@ $('bExcel').onclick = function () {
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rekap), 'Kartu Kendali');
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(mentah), 'Data Mentah');
 
-  // Styling header
   var ws = wb.Sheets['Kartu Kendali'];
   ws['!cols'] = [{wch:6},{wch:14},{wch:40},{wch:10},{wch:10},{wch:10},{wch:6},{wch:20},{wch:25},{wch:20}];
   ws['!merges'] = [{s:{r:0,c:0},e:{r:0,c:9}}];
@@ -406,7 +386,7 @@ $('bExcel').onclick = function () {
   XLSX.writeFile(wb, fname);
 };
 
-if (!API_URL) { $('tabel').innerHTML = '<div class="empty">API_URL belum diisi pada config.js.</div>'; } else { muat(); }
+if (!API_URL) { $('tabel').innerHTML = '<div class="empty">API_URL belum diisi.</div>'; } else { muat(); }
 </script>
 </body>
 </html>

@@ -43,14 +43,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
 .card h2 svg{width:26px;height:26px;stroke:var(--lilac);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sub{margin:0 0 22px;font-weight:700;font-size:.92rem;color:var(--muted)}
 
-/* Status API */
-.api-status{margin-bottom:16px;padding:10px 14px;border-radius:14px;font:700 .82rem 'Nunito',sans-serif;display:flex;align-items:center;gap:8px}
-.api-status.ok{background:#e8f5e9;color:#2e7d32;border:1.5px solid #81c784}
-.api-status.err{background:#ffebee;color:#c62828;border:1.5px solid #ef9a9a}
-.api-status .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.api-status.ok .dot{background:#2e7d32;box-shadow:0 0 0 3px rgba(46,125,50,.2)}
-.api-status.err .dot{background:#c62828;box-shadow:0 0 0 3px rgba(198,40,40,.2)}
-
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .fld{position:relative}
 .fld.full{grid-column:1/-1}
@@ -76,10 +68,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
 .btn-hadir.load::after{content:"";width:16px;height:16px;border:2.5px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.btn-rekap{grid-column:1/-1;margin-top:14px;width:100%;border:0;border-radius:18px;padding:14px;font:800 1.05rem 'Baloo 2',sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,#0ea5a4,#1d4ed8);box-shadow:0 10px 24px rgba(14,165,164,.35);transition:transform .15s;display:flex;align-items:center;justify-content:center;gap:10px}
-.btn-rekap:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,165,164,.45)}
-.btn-rekap:active{transform:scale(.98)}
-
 #toast{position:fixed;top:16px;right:16px;z-index:40;display:flex;flex-direction:column;gap:8px}
 .tt{padding:12px 18px;border-radius:14px;color:#fff;font-weight:800;font-size:.88rem;box-shadow:0 12px 28px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;animation:tin .3s ease;max-width:380px}
 .tt.ok{background:linear-gradient(135deg,#18c08a,#1d4ed8)}
@@ -99,22 +87,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
 .modal p{font-weight:700;font-size:.92rem;color:var(--muted);margin:0 0 22px;line-height:1.4}
 .modal button{border:0;border-radius:16px;padding:13px 34px;font:800 1.05rem 'Baloo 2',sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#b388ff);box-shadow:0 10px 24px rgba(139,92,246,.4);transition:transform .15s}
 .modal button:active{transform:scale(.97)}
-
-.modal-rekap{width:min(950px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:28px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
-.modal-rekap .top{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--mint),var(--sky),var(--violet));margin:-14px 0 18px}
-.modal-rekap h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.5rem;margin:0 0 14px;color:#0a2a7a}
-.rekap-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.rekap-bar input{flex:1;min-width:200px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font:700 .92rem 'Nunito',sans-serif;outline:none}
-.rekap-bar input:focus{border-color:var(--lilac);box-shadow:0 0 0 4px rgba(179,136,255,.2)}
-.rekap-bar button{border:0;border-radius:12px;padding:10px 20px;font:800 .92rem 'Nunito',sans-serif;color:#fff;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#b388ff);box-shadow:0 8px 18px rgba(139,92,246,.35)}
-.rekap-bar button:active{transform:scale(.97)}
-.rekap-tbl{overflow-x:auto}
-.rekap-tbl table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:700px}
-.rekap-tbl th{background:linear-gradient(135deg,#0a2a8f,#0ea5a4);color:#fff;font:800 .78rem 'Baloo 2',sans-serif;padding:10px 8px;text-align:left;white-space:nowrap}
-.rekap-tbl td{padding:8px;font-weight:600;color:#12204a;border-bottom:1px solid #edf2ff}
-.rekap-tbl tr:hover td{background:#f4faff}
-.rekap-total{margin-top:12px;font:800 .95rem 'Baloo 2',sans-serif;color:#0a2a8f}
-.empty{padding:34px;text-align:center;font-weight:800;color:#a65f00}
 
 .conf{position:fixed;top:-12px;z-index:35;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
@@ -138,18 +110,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
   </div>
 </div>
 
-<div class="ov" id="ovRekap" role="dialog" aria-modal="true">
-  <div class="modal-rekap">
-    <div class="top"></div>
-    <h2>📊 Rekap Presensi Peserta Pelatihan</h2>
-    <div class="rekap-bar">
-      <input id="cariRekap" placeholder="Cari nama / NIP / instansi...">
-      <button type="button" id="bTutupRekap">Tutup</button>
-    </div>
-    <div class="rekap-tbl" id="tabelRekap"><div class="empty">Memuat rekap...</div></div>
-  </div>
-</div>
-
 <main class="wrap">
   <div class="head">
     <div class="brand">
@@ -158,9 +118,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
     </div>
     <h1 class="title">PRESENSI</h1>
   </div>
-
-  <!-- STATUS API -->
-  <div id="apiStatus" class="api-status err"><span class="dot"></span><span id="apiStatusText">Memeriksa koneksi ke server...</span></div>
 
   <section class="card">
     <h2><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg>Presensi Kehadiran Peserta Pelatihan</h2>
@@ -213,11 +170,6 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>HADIR</span>
         </button>
-
-        <button class="btn-rekap" id="bRekap" type="button">
-          <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
-          <span>Lihat Rekap Presensi</span>
-        </button>
       </div>
     </form>
   </section>
@@ -225,38 +177,12 @@ body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#
 
 <script>
 /* ============================================================
-   KONFIGURASI API_URL
-   GANTI URL DI BAWAH INI DENGAN URL WEB APP APPS SCRIPT ANDA
-   (akhiran /exec, BUKAN /dev)
+   URL WEB APP APPS SCRIPT — GANTI DENGAN URL ANDA (akhiran /exec)
    ============================================================ */
-var API_URL = 'https://script.google.com/macros/s/AKfycbxr3TOIYywO-9IkANlMPmBqUhikbqiLg1-7NoqMOhoHVx8Pqci4Z0CvRS4g4JascBMg/exec';
+var API_URL = 'https://script.google.com/a/widyatama.ac.id/macros/s/AKfycbxQ2fwEDjUK59_klxcmkGHq2j91DUAfEQy7yUNNd5w/exec';
 
 var $ = function (id) { return document.getElementById(id); };
 
-/* ===== CEK STATUS API ===== */
-async function cekApi() {
-  var statusEl = $('apiStatus'), statusText = $('apiStatusText');
-  try {
-    var r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'wilayahKabKota' }) });
-    var txt = await r.text();
-    var j = JSON.parse(txt);
-    if (j.success) {
-      statusEl.className = 'api-status ok';
-      statusText.textContent = '✅ Terhubung ke server — ' + (j.data.wilayah ? j.data.wilayah.length + ' wilayah tersedia' : 'API aktif');
-      return true;
-    } else {
-      statusEl.className = 'api-status err';
-      statusText.textContent = '❌ Server respons tapi error: ' + (j.message || 'tidak diketahui');
-      return false;
-    }
-  } catch (e) {
-    statusEl.className = 'api-status err';
-    statusText.textContent = '❌ Gagal terhubung: ' + e.message + ' — Periksa URL API_URL di presensi.html';
-    return false;
-  }
-}
-
-/* ===== FUNGSI API ===== */
 async function api(action, data) {
   var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 30000);
   try {
@@ -266,20 +192,15 @@ async function api(action, data) {
       body: JSON.stringify({ action: action, data: data || {} })
     });
     var txt = await r.text();
-    console.log('[API ' + action + '] Response:', txt);
-    try { return JSON.parse(txt); } catch (_) { throw new Error('Respons server bukan JSON: ' + txt.slice(0, 200)); }
+    try { return JSON.parse(txt); } catch (_) { throw new Error('FORMAT'); }
   } finally { clearTimeout(t); }
 }
 
-/* ===== LOGO MELAYANG ===== */
 $('logoBrand').addEventListener('click', function () {
   this.classList.remove('fly'); void this.offsetWidth; this.classList.add('fly');
 });
 
-/* ===== MUAT WILAYAH ===== */
 (async function () {
-  var terhubung = await cekApi();
-  if (!terhubung) return;
   var sel = $('wilayah');
   try {
     var j = await api('wilayahKabKota');
@@ -288,11 +209,10 @@ $('logoBrand').addEventListener('click', function () {
         j.data.wilayah.map(function (w) { return '<option>' + w + '</option>'; }).join('');
       return;
     }
-  } catch (e) { console.error('Gagal muat wilayah:', e); }
+  } catch (_) {}
   sel.outerHTML = '<input id="wilayah" placeholder="Kabupaten/Kota" maxlength="100" required>';
 })();
 
-/* ===== TOAST ===== */
 function toast(msg, ok) {
   var d = document.createElement('div');
   d.className = 'tt ' + (ok ? 'ok' : 'err');
@@ -303,7 +223,6 @@ function toast(msg, ok) {
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-/* ===== VALIDASI FORM ===== */
 function validasiForm() {
   var err = [];
   var nama = $('nama').value.trim();
@@ -315,7 +234,6 @@ function validasiForm() {
   var wa = $('whatsapp').value.replace(/\D/g, '');
   var email = $('email').value.trim();
 
-  // Reset error style
   ['nama','instansi','jabatan','wilayah','kelas','nip','whatsapp','email'].forEach(function(id){ $(id).classList.remove('err'); });
 
   if (!nama) { $('nama').classList.add('err'); err.push('Nama wajib diisi'); }
@@ -330,7 +248,6 @@ function validasiForm() {
   return { valid: err.length === 0, err: err, data: { nama: nama, instansi: instansi, jabatan: jabatan, wilayah: wilayah, kelas: kelas, nip: nip, whatsapp: wa, email: email.toLowerCase() } };
 }
 
-/* ===== SUBMIT PRESENSI ===== */
 async function hadir(e) {
   e.preventDefault();
   var v = validasiForm();
@@ -342,25 +259,19 @@ async function hadir(e) {
   var btn = $('btn');
   btn.disabled = true; btn.classList.add('load');
 
-  console.log('[Presensi] Mengirim data:', v.data);
-
   try {
     var j = await api('presensiKirim', v.data);
-    console.log('[Presensi] Respons server:', j);
-
     if (j.success) {
       $('ovMsg').textContent = 'Kehadiran ' + v.data.nama + ' (' + v.data.kelas + ') tercatat pada ' +
         (j.data && j.data.timestamp ? j.data.timestamp : new Date().toLocaleString('id-ID')) + '.';
       $('ov').classList.add('on');
       confetti();
       $('f').reset();
-      // Reset error style
       ['nama','instansi','jabatan','wilayah','kelas','nip','whatsapp','email'].forEach(function(id){ $(id).classList.remove('err'); });
     } else {
       toast('❌ ' + (j.message || 'Presensi gagal disimpan.'), false);
     }
   } catch (err) {
-    console.error('[Presensi] Error:', err);
     toast('❌ ' + (err.message || 'Tidak dapat terhubung ke server.'), false);
   }
   btn.disabled = false; btn.classList.remove('load');
@@ -369,31 +280,6 @@ async function hadir(e) {
 $('ovClose').onclick = function () { $('ov').classList.remove('on'); };
 $('ov').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
 
-/* ===== REKAP ===== */
-$('bRekap').onclick = async function () {
-  $('ovRekap').classList.add('on');
-  $('tabelRekap').innerHTML = '<div class="empty">Memuat rekap...</div>';
-  try {
-    var j = await api('presensiDaftar');
-    if (!j.items || !j.items.length) { $('tabelRekap').innerHTML = '<div class="empty">Belum ada data presensi.</div>'; return; }
-    var h = '<table><thead><tr><th>No</th><th>Waktu</th><th>Nama</th><th>NIP</th><th>Instansi</th><th>Jabatan</th><th>Kelas</th><th>Wilayah</th></tr></thead><tbody>';
-    j.items.forEach(function (x, i) {
-      h += '<tr><td>' + (i+1) + '</td><td>' + esc(x.Timestamp || '') + '</td><td><b>' + esc(x['Nama Lengkap'] || x.Nama || '') + '</b></td><td>' + esc(x.NIP || '') + '</td><td>' + esc(x.Instansi || '') + '</td><td>' + esc(x.Jabatan || '') + '</td><td>' + esc(x['Kelas/Angkatan'] || x.Kelas || '') + '</td><td>' + esc(x.Wilayah || '') + '</td></tr>';
-    });
-    h += '</tbody></table><p class="rekap-total">Total: ' + j.items.length + ' peserta tercatat</p>';
-    $('tabelRekap').innerHTML = h;
-  } catch (e) { $('tabelRekap').innerHTML = '<div class="empty">Gagal memuat: ' + esc(e.message) + '</div>'; }
-};
-$('bTutupRekap').onclick = function () { $('ovRekap').classList.remove('on'); };
-$('ovRekap').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
-$('cariRekap').addEventListener('input', function () {
-  var q = this.value.toLowerCase();
-  document.querySelectorAll('#tabelRekap tbody tr').forEach(function (tr) {
-    tr.style.display = tr.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
-  });
-});
-
-/* ===== CONFETTI ===== */
 function confetti() {
   var c = ['#ff5d6c', '#ffb020', '#18c08a', '#3b82f6', '#8b5cf6', '#b388ff'];
   for (var i = 0; i < 45; i++) {

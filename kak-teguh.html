@@ -194,19 +194,56 @@ function toRoman(n){ var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C']
 function pad2(x){ return String(x).padStart(2,'0'); }
 function keISO(v){ if(!v) return ''; var s=String(v); if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); var d=new Date(s); if(!isNaN(d)) return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); return ''; }
 
-/* ===== FORMAT TANGGAL (robust - toleran berbagai format) ===== */
+/* ============================================================
+   FUNGSI FORMAT TANGGAL (ROBUST - TOLERAN SEMUA FORMAT)
+   Dipanggil di: tabel pop-up, Word F4, Excel
+   ============================================================ */
 function fmtTanggal(v) {
-  if (!v) return '';
+  if (v === null || v === undefined || v === '') return '';
   var s = String(v).trim();
-  if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
-    var d = new Date(s);
-    if (!isNaN(d)) return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
+  if (!s) return '';
+
+  // 1. Jika sudah format "14 Desember 2026" atau "14 Des 2026"
+  var m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (m) {
+    var tgl = parseInt(m[1]);
+    var blnStr = m[2].toLowerCase();
+    var thn = parseInt(m[3]);
+    for (var i = 1; i <= 12; i++) {
+      if (NAMA_BULAN[i].toLowerCase().indexOf(blnStr) === 0 || blnStr.indexOf(NAMA_BULAN[i].toLowerCase().slice(0,3)) === 0) {
+        return tgl + ' ' + NAMA_BULAN[i] + ' ' + thn;
+      }
+    }
+    return s;
   }
-  if (s.indexOf('/') >= 0 || s.indexOf('-') >= 0) {
-    var d = new Date(s);
-    if (!isNaN(d)) return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
+
+  // 2. Format ISO: 2026-12-14 atau 2026-12-14T00:00:00+07:00
+  var isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    var thn = parseInt(isoMatch[1]);
+    var bln = parseInt(isoMatch[2]);
+    var tgl = parseInt(isoMatch[3]);
+    if (thn > 2000 && thn < 2100 && bln >= 1 && bln <= 12 && tgl >= 1 && tgl <= 31) {
+      return tgl + ' ' + NAMA_BULAN[bln] + ' ' + thn;
+    }
   }
-  if (s.match(/\d{1,2}\s+\w+\s+\d{4}/)) return s;
+
+  // 3. Format DD/MM/YYYY
+  if (s.match(/^\d{1,2}\/\d{1,2}\/\d{4}$/)) {
+    var parts = s.split('/');
+    var tgl = parseInt(parts[0]);
+    var bln = parseInt(parts[1]);
+    var thn = parseInt(parts[2]);
+    if (bln >= 1 && bln <= 12) return tgl + ' ' + NAMA_BULAN[bln] + ' ' + thn;
+  }
+
+  // 4. Coba parse sebagai Date object
+  var d = new Date(s);
+  if (!isNaN(d) && d.getFullYear() > 2000 && d.getFullYear() < 2100) {
+    return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
+  }
+
+  // 5. Kembalikan apa adanya
   return s;
 }
 
@@ -215,13 +252,12 @@ function fmtTanggal(v) {
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-/* ===== NORMALISASI KATEGORI ===== */
 function normKat(x) {
   var k = String(x.Kategori || '').trim().toLowerCase();
   return k.indexOf('konv') >= 0 ? 'Konversi' : 'Tatap Muka';
 }
 
-/* ===== MUAT TABEL (DIPISAH TM & KONVERSI) ===== */
+/* ===== MUAT TABEL (DIPISAH TM & KONVERSI + TANGGAL) ===== */
 async function muat() {
   $('tabel').innerHTML = '<div class="empty">Memuat data...</div>';
   try {
@@ -241,6 +277,7 @@ async function muat() {
       var h = '<h3 class="kat-header ' + (kat === 'Tatap Muka' ? 'tm' : 'kv') + '">' + label + ' <span class="badge ' + badgeClass + '">' + arr.length + ' kegiatan</span></h3>';
       h += '<table><thead><tr><th>No</th><th>Kegiatan</th><th>Materi</th><th>Kelas</th><th>Ang.</th><th>Klp</th><th>JP</th><th>Tanggal</th><th>Tempat</th><th>Ket.</th>' + (boleh ? '<th>Aksi</th>' : '') + '</tr></thead><tbody>';
       arr.forEach(function (x) {
+        var tglTampil = fmtTanggal(x.Tanggal);
         h += '<tr><td><b>' + noGlobal + '.</b></td>' +
           '<td><b>' + esc(x.Kegiatan) + '</b></td>' +
           '<td>' + esc(x.Materi || '') + '</td>' +
@@ -248,7 +285,7 @@ async function muat() {
           '<td>' + esc(x.Angkatan || '') + '</td>' +
           '<td>' + esc(x.Kelompok || '') + '</td>' +
           '<td class="jp">' + x.JP + '</td>' +
-          '<td><b>' + fmtTanggal(x.Tanggal) + '</b></td>' +
+          '<td><b>' + (tglTampil || '-') + '</b></td>' +
           '<td>' + esc(x.Tempat || '') + '</td>' +
           '<td>' + esc(x.Keterangan || '') + '</td>';
         if (boleh) h += '<td><button class="btn sm abu" data-e="' + x.ID_Kak + '">Ubah</button> <button class="btn sm" style="background:#ff5d6c" data-h="' + x.ID_Kak + '">Hapus</button></td>';
@@ -414,11 +451,12 @@ $('bWord').onclick = async function () {
       if (x.Kelompok) sub.push('Kelompok ' + x.Kelompok);
       if (sub.length) kegLines.push(sub.join(' • '));
 
+      var tglTampil = fmtTanggal(x.Tanggal) || '';
       tblRows.push(row([
         cell((i + 1) + '.', { align: docx.AlignmentType.CENTER, width: wNo }),
         cell(kegLines, { width: wKeg }),
         cell(String(x.JP || ''), { align: docx.AlignmentType.CENTER, width: wJP }),
-        cell(fmtTanggal(x.Tanggal) || '', { width: wTgl }),
+        cell(tglTampil, { width: wTgl }),
         cell(x.Tempat || '', { width: wTmp }),
         cell(x.Keterangan || '', { width: wKet })
       ]));

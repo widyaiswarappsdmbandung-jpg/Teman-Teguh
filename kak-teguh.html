@@ -60,6 +60,11 @@ tr:hover td{background:#f4faff}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .err{min-height:20px;font-weight:800;font-size:.88rem;color:#e11d2e;margin:6px 0}
+.kat-header{margin:18px 0 8px;font:800 1.1rem 'Baloo 2',sans-serif;color:#0a2a7a;border-bottom:3px solid;padding-bottom:6px}
+.kat-header.tm{border-color:#18c08a}
+.kat-header.kv{border-color:#ffb020}
+.rekap-box{margin-top:20px;padding:16px;background:linear-gradient(135deg,#fff7da,#ffe69c);border-radius:16px;border:2px solid #ffc928}
+.rekap-box td{border:none;padding:6px 8px}
 @media (max-width:640px){.r2,.r3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -67,12 +72,12 @@ tr:hover td{background:#f4faff}
 <body>
 <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i>
 
-<div class="top no-print">
+<div class="top">
   <a class="back" href="pelatihan.html"><img src="logo-emblem.png" alt="Logo Teman Teguh"><span class="bt"><b>Teman Teguh</b><small>Kembali ke Pelatihan</small></span></a>
   <h1>KAK TEGUH</h1>
 </div>
 
-<main class="no-print">
+<main>
   <div class="bar">
     <label>Tahun</label><select id="fThn"></select>
     <label>Bulan</label>
@@ -95,7 +100,7 @@ tr:hover td{background:#f4faff}
   </p>
 </main>
 
-<div class="ov no-print" id="ov">
+<div class="ov" id="ov">
   <form class="modal" id="frm" novalidate>
     <h2 id="mt">Tambah Kegiatan</h2>
     <div class="r3">
@@ -160,7 +165,6 @@ try { TOKEN = sessionStorage.getItem('tt_token'); ROLE = JSON.parse(sessionStora
 var boleh = (ROLE === 'Admin' || ROLE === 'Pengajar');
 var DATA = [];
 
-/* ===== DATA PEJABAT TANDA TANGAN ===== */
 var TTD = {
   widyaiswara: { nama: 'TEGUH SOLIH SETIYO WIBOWO, S.Pd., MPA.', nip: '19790710 201402 1 001', jabatan: 'Widyaiswara' },
   koord:       { nama: 'SUPARJANA, MA., MPA.', nip: '19700810 199003 1 001', jabatan: 'Koordinator Widyaiswara' },
@@ -189,36 +193,100 @@ $('kBln').value = String(new Date().getMonth() + 1);
 function toRoman(n){ var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s=''; m.forEach(function(p){ while(n>=p[0]){s+=p[1];n-=p[0];} }); return s; }
 function pad2(x){ return String(x).padStart(2,'0'); }
 function keISO(v){ if(!v) return ''; var s=String(v); if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); var d=new Date(s); if(!isNaN(d)) return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); return ''; }
-function fmtTanggal(v){ if(!v) return ''; var s=String(v); if(/^\d{4}-\d{2}-\d{2}/.test(s)){ var d=new Date(s); if(!isNaN(d)) return d.getDate()+' '+NAMA_BULAN[d.getMonth()+1]+' '+d.getFullYear(); } return s; }
+
+/* ===== FORMAT TANGGAL (robust - toleran berbagai format) ===== */
+function fmtTanggal(v) {
+  if (!v) return '';
+  var s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) {
+    var d = new Date(s);
+    if (!isNaN(d)) return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
+  }
+  if (s.indexOf('/') >= 0 || s.indexOf('-') >= 0) {
+    var d = new Date(s);
+    if (!isNaN(d)) return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
+  }
+  if (s.match(/\d{1,2}\s+\w+\s+\d{4}/)) return s;
+  return s;
+}
 
 (function(){ var sel=$('kAng'); for(var i=1;i<=50;i++){ var o=document.createElement('option'); o.value=toRoman(i); o.textContent=toRoman(i); sel.appendChild(o); } })();
 (function(){ var sel=$('kJP'); for(var i=1;i<=15;i++){ var o=document.createElement('option'); o.value=i; o.textContent=i; sel.appendChild(o); } sel.value='8'; })();
 
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+/* ===== NORMALISASI KATEGORI ===== */
+function normKat(x) {
+  var k = String(x.Kategori || '').trim().toLowerCase();
+  return k.indexOf('konv') >= 0 ? 'Konversi' : 'Tatap Muka';
+}
+
+/* ===== MUAT TABEL (DIPISAH TM & KONVERSI) ===== */
 async function muat() {
   $('tabel').innerHTML = '<div class="empty">Memuat data...</div>';
   try {
     var d = await api('kakDaftar', { tahun: $('fThn').value, bulan: $('fBln').value });
     DATA = d.items;
     if (!DATA.length) { $('tabel').innerHTML = '<div class="empty">Belum ada kegiatan pada periode ini.</div>'; return; }
-    var h = '<table><thead><tr><th>No</th><th>Kat.</th><th>Kegiatan</th><th>Materi</th><th>Kelas</th><th>Ang.</th><th>Klp</th><th>JP</th><th>Tanggal</th><th>Tempat</th><th>Ket.</th>' + (boleh ? '<th>Aksi</th>' : '') + '</tr></thead><tbody>';
-    DATA.forEach(function (x) {
-      var katBadge = x.Kategori === 'Konversi' ? '<span class="badge kv">Konv.</span>' : '<span class="badge tm">TM</span>';
-      h += '<tr><td><b>' + x.Nomor + '</b><br><span class="badge">' + NAMA_BULAN[Number(x.Bulan)] + '</span></td>' +
-        '<td>' + katBadge + '</td><td><b>' + esc(x.Kegiatan) + '</b></td><td>' + esc(x.Materi) + '</td><td>' + esc(x.Kelas) + '</td><td>' + esc(x.Angkatan) + '</td><td>' + esc(x.Kelompok) + '</td>' +
-        '<td class="jp">' + x.JP + '</td><td>' + fmtTanggal(x.Tanggal) + '</td><td>' + esc(x.Tempat) + '</td><td>' + esc(x.Keterangan) + '</td>';
-      if (boleh) h += '<td><button class="btn sm abu" data-e="' + x.ID_Kak + '">Ubah</button> <button class="btn sm" style="background:#ff5d6c" data-h="' + x.ID_Kak + '">Hapus</button></td>';
-      h += '</tr>';
+
+    var byKat = { 'Tatap Muka': [], 'Konversi': [] };
+    DATA.forEach(function (x) { byKat[normKat(x)].push(x); });
+
+    var html = '';
+    var noGlobal = 1;
+
+    function renderKat(kat, label, badgeClass) {
+      var arr = byKat[kat];
+      if (!arr.length) return '';
+      var h = '<h3 class="kat-header ' + (kat === 'Tatap Muka' ? 'tm' : 'kv') + '">' + label + ' <span class="badge ' + badgeClass + '">' + arr.length + ' kegiatan</span></h3>';
+      h += '<table><thead><tr><th>No</th><th>Kegiatan</th><th>Materi</th><th>Kelas</th><th>Ang.</th><th>Klp</th><th>JP</th><th>Tanggal</th><th>Tempat</th><th>Ket.</th>' + (boleh ? '<th>Aksi</th>' : '') + '</tr></thead><tbody>';
+      arr.forEach(function (x) {
+        h += '<tr><td><b>' + noGlobal + '.</b></td>' +
+          '<td><b>' + esc(x.Kegiatan) + '</b></td>' +
+          '<td>' + esc(x.Materi || '') + '</td>' +
+          '<td>' + esc(x.Kelas || '') + '</td>' +
+          '<td>' + esc(x.Angkatan || '') + '</td>' +
+          '<td>' + esc(x.Kelompok || '') + '</td>' +
+          '<td class="jp">' + x.JP + '</td>' +
+          '<td><b>' + fmtTanggal(x.Tanggal) + '</b></td>' +
+          '<td>' + esc(x.Tempat || '') + '</td>' +
+          '<td>' + esc(x.Keterangan || '') + '</td>';
+        if (boleh) h += '<td><button class="btn sm abu" data-e="' + x.ID_Kak + '">Ubah</button> <button class="btn sm" style="background:#ff5d6c" data-h="' + x.ID_Kak + '">Hapus</button></td>';
+        h += '</tr>';
+        noGlobal++;
+      });
+      var jml = arr.reduce(function (s, x) { return s + Number(x.JP || 0); }, 0);
+      h += '<tr class="tot"><td colspan="7">JUMLAH ' + label + '</td><td class="jp">' + jml + '</td><td colspan="' + (boleh ? 3 : 2) + '"></td></tr>';
+      h += '</tbody></table>';
+      return h;
+    }
+
+    html += renderKat('Tatap Muka', '🟢 TATAP MUKA', 'tm');
+    html += renderKat('Konversi', '🟠 KONVERSI', 'kv');
+
+    var totTM = byKat['Tatap Muka'].reduce(function (s, x) { return s + Number(x.JP || 0); }, 0);
+    var totKV = byKat['Konversi'].reduce(function (s, x) { return s + Number(x.JP || 0); }, 0);
+    var total = totTM + totKV;
+    var realisasi = Math.max(0, totTM - 23);
+
+    html += '<div class="rekap-box"><table><tbody>';
+    html += '<tr><td style="font:800 1rem \'Baloo 2\',sans-serif;color:#0a2a7a">Total Tatap Muka dan Konversi</td><td class="jp" style="font-size:1.1rem">' + total + ' JP</td></tr>';
+    html += '<tr><td style="font:800 1rem \'Baloo 2\',sans-serif;color:#0a2a7a">Jumlah Tatap Muka</td><td class="jp" style="font-size:1.1rem">' + totTM + ' JP</td></tr>';
+    html += '<tr><td style="font:800 1rem \'Baloo 2\',sans-serif;color:#0a2a7a">JP Minimal</td><td class="jp" style="font-size:1.1rem">23 JP</td></tr>';
+    html += '<tr><td style="font:800 1rem \'Baloo 2\',sans-serif;color:#0a2a7a">Jumlah Realisasi yang Dibayarkan</td><td class="jp" style="font-size:1.1rem;color:#18c08a">' + realisasi + ' JP</td></tr>';
+    html += '</tbody></table></div>';
+
+    $('tabel').innerHTML = html;
+
+    document.querySelectorAll('[data-e]').forEach(function (b) {
+      b.onclick = function () { bukaForm(DATA.find(function (x) { return x.ID_Kak === b.dataset.e; })); };
     });
-    h += '<tr class="tot"><td colspan="7">JUMLAH JP</td><td class="jp">' + d.totalJP + '</td><td colspan="' + (boleh ? 4 : 3) + '"></td></tr>';
-    h += '</tbody></table>';
-    $('tabel').innerHTML = h;
-    document.querySelectorAll('[data-e]').forEach(function (b) { b.onclick = function () { bukaForm(DATA.find(function (x) { return x.ID_Kak === b.dataset.e; })); }; });
-    document.querySelectorAll('[data-h]').forEach(function (b) { b.onclick = async function () {
-      if (!confirm('Hapus kegiatan ini?')) return;
-      try { await api('kakHapus', { id: b.dataset.h }); muat(); } catch (e) { alert(e.message); }
-    }; });
+    document.querySelectorAll('[data-h]').forEach(function (b) {
+      b.onclick = async function () {
+        if (!confirm('Hapus kegiatan ini?')) return;
+        try { await api('kakHapus', { id: b.dataset.h }); muat(); } catch (e) { alert(e.message); }
+      };
+    });
   } catch (e) { $('tabel').innerHTML = '<div class="empty">' + esc(e.message) + '</div>'; }
 }
 
@@ -264,34 +332,17 @@ $('bTambah').hidden = !boleh;
 /* ============================================================
    GENERATE FILE MS WORD ASLI (.docx) — F4 PORTRAIT
    ============================================================ */
-/* ============================================================
-   GENERATE FILE MS WORD ASLI (.docx) — F4 PORTRAIT
-   ============================================================ */
-/* ============================================================
-   GENERATE FILE MS WORD ASLI (.docx) — F4 PORTRAIT
-   ============================================================ */
-/* ============================================================
-   GENERATE FILE MS WORD ASLI (.docx) — F4 PORTRAIT
-   Struktur persis seperti KARTU KENDALI DESEMBER 2026.docx
-   ============================================================ */
 $('bWord').onclick = async function () {
   if (!DATA.length) { alert('Tidak ada data untuk diunduh.'); return; }
   var thn = Number($('fThn').value), bln = Number($('fBln').value);
   if (!bln) { alert('Pilih satu bulan untuk mencetak Kartu Kendali.'); return; }
 
-  // Ukuran F4 (twips) + margin: atas 1.5cm, kiri/kanan 1cm, bawah 2cm
   var PAGE_W = 12240, PAGE_H = 18720;
   var M_TOP = 850, M_BOT = 1134, M_LEFT = 567, M_RIGHT = 567;
-  var CW = PAGE_W - M_LEFT - M_RIGHT; // 11106
+  var CW = PAGE_W - M_LEFT - M_RIGHT;
 
-  // Lebar 6 kolom (jumlah = CW)
   var wNo = 600, wKeg = 4500, wJP = 700, wTgl = 1900, wTmp = 2200, wKet = 1206;
 
-  // Normalisasi kategori (toleran spasi/kosong/beda huruf)
-  function normKat(x) {
-    var k = String(x.Kategori || '').trim().toLowerCase();
-    return k.indexOf('konv') >= 0 ? 'Konversi' : 'Tatap Muka';
-  }
   var byKat = { 'Tatap Muka': [], 'Konversi': [] };
   DATA.forEach(function (x) { byKat[normKat(x)].push(x); });
   var totTM = byKat['Tatap Muka'].reduce(function (s, x) { return s + (Number(x.JP) || 0); }, 0);
@@ -331,7 +382,6 @@ $('bWord').onclick = async function () {
   }
   function row(cells) { return new docx.TableRow({ children: cells }); }
 
-  // ===== IDENTITAS =====
   var infoRows = [
     row([cell('Nama', { width: 2200, bold: true }), cell(':', { width: 300 }), cell(TTD.widyaiswara.nama)]),
     row([cell('NIP', { width: 2200, bold: true }), cell(':', { width: 300 }), cell(TTD.widyaiswara.nip)]),
@@ -340,7 +390,6 @@ $('bWord').onclick = async function () {
     row([cell('Bulan', { width: 2200, bold: true }), cell(':', { width: 300 }), cell(NAMA_BULAN[bln] + ' ' + thn)])
   ];
 
-  // ===== HEADER TABEL =====
   var tblRows = [
     row([
       cell('No.', { align: docx.AlignmentType.CENTER, shade: 'D9E7F7', bold: true, width: wNo }),
@@ -352,17 +401,10 @@ $('bWord').onclick = async function () {
     ])
   ];
 
-  // ===== FUNGSI TAMBAH KATEGORI =====
   function addKat(kat, label) {
     var arr = byKat[kat] || [];
     if (!arr.length) return;
-
-    // Baris header kategori (merge 6 kolom)
-    tblRows.push(row([
-      cell([label], { span: 6, width: CW, shade: 'F0F0F0', align: docx.AlignmentType.CENTER, bold: true })
-    ]));
-
-    // Baris kegiatan (nomor ulang per kategori)
+    tblRows.push(row([cell([label], { span: 6, width: CW, shade: 'F0F0F0', align: docx.AlignmentType.CENTER, bold: true })]));
     arr.forEach(function (x, i) {
       var kegLines = [x.Kegiatan || ''];
       if (x.Materi) kegLines.push('Materi: ' + x.Materi);
@@ -381,30 +423,23 @@ $('bWord').onclick = async function () {
         cell(x.Keterangan || '', { width: wKet })
       ]));
     });
-
-    // Baris JUMLAH
     var jml = arr.reduce(function (s, x) { return s + (Number(x.JP) || 0); }, 0);
     tblRows.push(row([
       cell('', { width: wNo }),
       cell('Jumlah', { bold: true, width: wKeg }),
       cell(String(jml), { align: docx.AlignmentType.CENTER, bold: true, width: wJP }),
-      cell('', { width: wTgl }),
-      cell('', { width: wTmp }),
-      cell('', { width: wKet })
+      cell('', { width: wTgl }), cell('', { width: wTmp }), cell('', { width: wKet })
     ]));
   }
 
   addKat('Tatap Muka', 'TATAP MUKA');
   addKat('Konversi', 'KONVERSI');
 
-  // ===== BARIS REKAP =====
   function rekapRow(label, val) {
     tblRows.push(row([
       cell(label, { span: 2, width: wNo + wKeg, bold: true }),
       cell(String(val), { align: docx.AlignmentType.CENTER, bold: true, width: wJP }),
-      cell('', { width: wTgl }),
-      cell('', { width: wTmp }),
-      cell('', { width: wKet })
+      cell('', { width: wTgl }), cell('', { width: wTmp }), cell('', { width: wKet })
     ]));
   }
   rekapRow('Total Tatap Muka dan Konversi', total);
@@ -414,7 +449,6 @@ $('bWord').onclick = async function () {
 
   var kegiatanTable = new docx.Table({ width: { size: CW, type: docx.WidthType.DXA }, rows: tblRows });
 
-  // ===== HALAMAN 1 =====
   var page1 = [
     new docx.Paragraph({ alignment: docx.AlignmentType.CENTER, spacing: { after: 200 },
       children: [new docx.TextRun({ text: 'KARTU KENDALI KEGIATAN WIDYAISWARA', font: 'Arial', size: 28, bold: true })] }),
@@ -423,7 +457,6 @@ $('bWord').onclick = async function () {
     kegiatanTable
   ];
 
-  // ===== HALAMAN 2: TANDA TANGAN =====
   function ttdBlock(topLines, pejabat, align) {
     var out = [];
     topLines.forEach(function (t) { out.push(p(t, { align: align, after: 40 })); });
@@ -434,23 +467,18 @@ $('bWord').onclick = async function () {
     return out;
   }
 
-  // TEGUH — kanan atas halaman 2
   var ttdAtas = new docx.Table({ width: { size: CW, type: docx.WidthType.DXA }, rows: [
     row([
       cell('', { noBorder: true, width: CW / 2 }),
       cell(ttdBlock([TTD.tempatTtd + ', ' + tglStr, 'Widyaiswara,'], TTD.widyaiswara, docx.AlignmentType.LEFT), { noBorder: true, width: CW / 2 })
     ])
   ]});
-
-  // SUPARJANA (kiri) + AHMAD NUR (kanan)
   var ttdTengah = new docx.Table({ width: { size: CW, type: docx.WidthType.DXA }, rows: [
     row([
       cell(ttdBlock(['Mengetahui,'], TTD.koord, docx.AlignmentType.LEFT), { noBorder: true, width: CW / 2 }),
       cell(ttdBlock(['Mengetahui,'], TTD.kabag, docx.AlignmentType.LEFT), { noBorder: true, width: CW / 2 })
     ])
   ]});
-
-  // TIYAR — tengah bawah
   var ttdBawah = new docx.Table({ width: { size: CW, type: docx.WidthType.DXA }, rows: [
     row([
       cell('', { noBorder: true, width: CW / 4 }),
@@ -483,12 +511,13 @@ $('bWord').onclick = async function () {
     console.error(e);
   }
 };
+
 /* ===== UNDUH EXCEL ===== */
 $('bExcel').onclick = function () {
   if (!DATA.length) { alert('Tidak ada data.'); return; }
   var thn = Number($('fThn').value), bln = Number($('fBln').value);
   var byKat = { 'Tatap Muka': [], 'Konversi': [] };
-  DATA.forEach(function (x) { (byKat[x.Kategori] = byKat[x.Kategori] || []).push(x); });
+  DATA.forEach(function (x) { byKat[normKat(x)].push(x); });
   var totTM = byKat['Tatap Muka'].reduce(function(s,x){return s+Number(x.JP||0);},0);
   var totKV = byKat['Konversi'].reduce(function(s,x){return s+Number(x.JP||0);},0);
 
@@ -510,7 +539,7 @@ $('bExcel').onclick = function () {
   rekap.push(['','','TOTAL','','','','', totTM+totKV]);
   rekap.push(['','','Jumlah Tatap Muka','','','','', totTM]);
   rekap.push(['','','JP Minimal','','','','', 23]);
-  rekap.push(['','','Realisasi Dibayarkan','','','','', Math.max(0, totTM+totKV-23)]);
+  rekap.push(['','','Realisasi Dibayarkan','','','','', Math.max(0, totTM-23)]);
   rekap.push([]);
   rekap.push([TTD.tempatTtd + ', ' + new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})]);
   rekap.push(['Widyaiswara','','','','','','Mengetahui','','','Menyetujui']);

@@ -66,6 +66,8 @@ tr:hover td{background:#f4faff}
 .rekap-box{margin-top:20px;padding:16px;background:linear-gradient(135deg,#fff7da,#ffe69c);border-radius:16px;border:2px solid #ffc928}
 .rekap-box td{border:none;padding:6px 8px}
 .tgl-missing{color:#ff5d6c;font-style:italic}
+.login-hint{margin-top:10px;padding:10px 14px;background:#fff3cd;border-radius:12px;border:2px solid #ffc928;font:700 .85rem 'Nunito',sans-serif;color:#856404}
+.login-hint a{color:#0a2a7a;text-decoration:underline}
 @media (max-width:640px){.r2,.r3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -89,9 +91,12 @@ tr:hover td{background:#f4faff}
       <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
       <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
     </select>
-    <button class="btn" id="bTambah" type="button" hidden>+ Tambah Kegiatan</button>
+    <button class="btn" id="bTambah" type="button">+ Tambah Kegiatan</button>
     <button class="btn word" id="bWord" type="button">📄 Word F4</button>
     <button class="btn gold" id="bExcel" type="button">📊 Excel</button>
+  </div>
+  <div id="loginHint" class="login-hint" hidden>
+    💡 Tombol Tambah/Ubah/Hapus hanya aktif setelah <a href="index.html">login</a> sebagai Admin atau Pengajar.
   </div>
   <div class="card">
     <div class="twrap"><div id="tabel"><div class="empty">Memuat data...</div></div></div>
@@ -196,7 +201,6 @@ function toRoman(n){ var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C']
 function pad2(x){ return String(x).padStart(2,'0'); }
 function keISO(v){ if(!v) return ''; var s=String(v); if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); var d=new Date(s); if(!isNaN(d)) return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); return ''; }
 
-/* ===== FORMAT TANGGAL (1 tanggal saja) ===== */
 function fmtTanggal(v) {
   if (v === null || v === undefined || v === '') return '';
   var s = String(v).trim();
@@ -225,6 +229,20 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 function normKat(x) {
   var k = String(x.Kategori || '').trim().toLowerCase();
   return k.indexOf('konv') >= 0 ? 'Konversi' : 'Tatap Muka';
+}
+
+/* ===== TOMBOL TAMBAH KEGIATAN ===== */
+$('bTambah').onclick = function () {
+  if (!boleh) {
+    alert('⚠️ Anda harus login sebagai Admin atau Pengajar untuk menambah kegiatan.\n\nSilakan klik tombol MASUK di halaman utama, lalu kembali ke sini.');
+    return;
+  }
+  bukaForm(null);
+};
+
+/* ===== TAMPILKAN HINT LOGIN JIKA BELUM LOGIN ===== */
+if (!boleh) {
+  $('loginHint').hidden = false;
 }
 
 /* ===== MUAT TABEL ===== */
@@ -297,10 +315,14 @@ async function muat() {
     $('tabel').innerHTML = html;
 
     document.querySelectorAll('[data-e]').forEach(function (b) {
-      b.onclick = function () { bukaForm(DATA.find(function (x) { return x.ID_Kak === b.dataset.e; })); };
+      b.onclick = function () {
+        if (!boleh) { alert('Login dulu untuk mengedit.'); return; }
+        bukaForm(DATA.find(function (x) { return x.ID_Kak === b.dataset.e; }));
+      };
     });
     document.querySelectorAll('[data-h]').forEach(function (b) {
       b.onclick = async function () {
+        if (!boleh) { alert('Login dulu untuk menghapus.'); return; }
         if (!confirm('Hapus kegiatan ini?')) return;
         try { await api('kakHapus', { id: b.dataset.h }); muat(); } catch (e) { alert(e.message); }
       };
@@ -327,7 +349,6 @@ function bukaForm(it) {
   $('err').textContent = '';
   $('ov').classList.add('on'); $('kKeg').focus();
 }
-$('bTambah').onclick = function () { bukaForm(null); };
 $('bBatal').onclick = function () { $('ov').classList.remove('on'); };
 $('ov').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
 
@@ -351,7 +372,6 @@ $('frm').addEventListener('submit', async function (e) {
 });
 
 $('fThn').onchange = muat; $('fBln').onchange = muat;
-$('bTambah').hidden = !boleh;
 
 /* ===== GENERATE WORD ===== */
 $('bWord').onclick = async function () {

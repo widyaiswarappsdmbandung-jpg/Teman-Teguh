@@ -68,6 +68,9 @@ tr:hover td{background:#f4faff}
 .tgl-missing{color:#ff5d6c;font-style:italic}
 .login-hint{margin-top:10px;padding:10px 14px;background:#fff3cd;border-radius:12px;border:2px solid #ffc928;font:700 .85rem 'Nunito',sans-serif;color:#856404}
 .login-hint a{color:#0a2a7a;text-decoration:underline}
+/* Input tanggal dengan format DD/MM/YYYY */
+input[type="date"]{position:relative}
+input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer}
 @media (max-width:640px){.r2,.r3{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -149,7 +152,9 @@ tr:hover td{background:#f4faff}
     </div>
     <div class="r3">
       <div class="f"><label>Jumlah JP <b>*</b></label><select id="kJP"></select></div>
-      <div class="f"><label>Tanggal Pelaksanaan <b>*</b></label><input id="kTgl" type="date" required></div>
+      <div class="f"><label>Tanggal Pelaksanaan <b>*</b></label>
+        <input id="kTgl" type="date" lang="id" required title="Format: DD/MM/YYYY">
+      </div>
       <div class="f"><label>Tempat Pelaksanaan</label><input id="kTmp" placeholder="Contoh: BBPKAPDN II Bandung" maxlength="150"></div>
     </div>
     <div class="f"><label>Keterangan</label><input id="kKet" placeholder="Contoh: Klasikal / Daring" maxlength="300"></div>
@@ -199,12 +204,29 @@ $('kBln').value = String(new Date().getMonth() + 1);
 
 function toRoman(n){ var m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']],s=''; m.forEach(function(p){ while(n>=p[0]){s+=p[1];n-=p[0];} }); return s; }
 function pad2(x){ return String(x).padStart(2,'0'); }
-function keISO(v){ if(!v) return ''; var s=String(v); if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10); var d=new Date(s); if(!isNaN(d)) return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); return ''; }
 
+/* Konversi ke ISO (YYYY-MM-DD) untuk disimpan */
+function keISO(v) {
+  if (!v) return '';
+  var s = String(v).trim();
+  // Sudah ISO: 2026-12-14
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  // Format DD/MM/YYYY
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) return m[3] + '-' + pad2(m[2]) + '-' + pad2(m[1]);
+  // Coba parse Date
+  var d = new Date(s);
+  if (!isNaN(d)) return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  return s;
+}
+
+/* ===== FORMAT TANGGAL: ISO → "14 Desember 2026" ===== */
 function fmtTanggal(v) {
   if (v === null || v === undefined || v === '') return '';
   var s = String(v).trim();
   if (!s) return '';
+
+  // 1. Format ISO: 2026-12-14
   var isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (isoMatch) {
     var thn = parseInt(isoMatch[1]);
@@ -214,10 +236,35 @@ function fmtTanggal(v) {
       return tgl + ' ' + NAMA_BULAN[bln] + ' ' + thn;
     }
   }
+
+  // 2. Format DD/MM/YYYY
+  var dmyMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmyMatch) {
+    var tgl = parseInt(dmyMatch[1]);
+    var bln = parseInt(dmyMatch[2]);
+    var thn = parseInt(dmyMatch[3]);
+    if (bln >= 1 && bln <= 12) return tgl + ' ' + NAMA_BULAN[bln] + ' ' + thn;
+  }
+
+  // 3. Format "14 Desember 2026"
+  var teksMatch = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+  if (teksMatch) {
+    var tgl = parseInt(teksMatch[1]);
+    var blnStr = teksMatch[2].toLowerCase();
+    var thn = parseInt(teksMatch[3]);
+    for (var i = 1; i <= 12; i++) {
+      if (NAMA_BULAN[i].toLowerCase().indexOf(blnStr) === 0 || blnStr.indexOf(NAMA_BULAN[i].toLowerCase().slice(0, 3)) === 0) {
+        return tgl + ' ' + NAMA_BULAN[i] + ' ' + thn;
+      }
+    }
+  }
+
+  // 4. Coba parse sebagai Date
   var d = new Date(s);
   if (!isNaN(d) && d.getFullYear() > 2000 && d.getFullYear() < 2100) {
     return d.getDate() + ' ' + NAMA_BULAN[d.getMonth() + 1] + ' ' + d.getFullYear();
   }
+
   return s;
 }
 
@@ -231,7 +278,7 @@ function normKat(x) {
   return k.indexOf('konv') >= 0 ? 'Konversi' : 'Tatap Muka';
 }
 
-/* ===== TOMBOL TAMBAH KEGIATAN ===== */
+/* ===== TOMBOL TAMBAH ===== */
 $('bTambah').onclick = function () {
   if (!boleh) {
     alert('⚠️ Anda harus login sebagai Admin atau Pengajar untuk menambah kegiatan.\n\nSilakan klik tombol MASUK di halaman utama, lalu kembali ke sini.');
@@ -240,7 +287,6 @@ $('bTambah').onclick = function () {
   bukaForm(null);
 };
 
-/* ===== TAMPILKAN HINT LOGIN JIKA BELUM LOGIN ===== */
 if (!boleh) {
   $('loginHint').hidden = false;
 }
@@ -254,7 +300,7 @@ async function muat() {
     console.log('[muat] Total items:', DATA.length);
     if (DATA.length > 0) {
       console.log('[muat] Item pertama:', DATA[0]);
-      console.log('[muat] Tanggal:', DATA[0].Tanggal);
+      console.log('[muat] Tanggal:', DATA[0].Tanggal, '| Tgl_Mulai:', DATA[0].Tgl_Mulai);
     }
     if (!DATA.length) { $('tabel').innerHTML = '<div class="empty">Belum ada kegiatan pada periode ini.</div>'; return; }
 
@@ -343,7 +389,8 @@ function bukaForm(it) {
   $('kAng').value = it ? (it.Angkatan || '') : '';
   $('kKlp').value = it ? (it.Kelompok || '') : '';
   $('kJP').value = it ? it.JP : '8';
-  $('kTgl').value = it ? keISO(it.Tanggal) : '';
+  // Normalisasi tanggal ke ISO untuk input type="date"
+  $('kTgl').value = it ? keISO(it.Tanggal || it.Tgl_Mulai || '') : '';
   $('kTmp').value = it ? it.Tempat : '';
   $('kKet').value = it ? it.Keterangan : '';
   $('err').textContent = '';

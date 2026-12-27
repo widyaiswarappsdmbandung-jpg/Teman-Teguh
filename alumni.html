@@ -301,8 +301,9 @@ function kartu(a, tampilWilayah) {
   if (a.Jabatan) d.appendChild(el('p', 'jb', a.Jabatan));
   d.appendChild(el('p', '', a.Instansi));
   d.appendChild(el('p', '', a.Program + ' · Angkatan ' + a.Angkatan + ' · ' + a.Tahun));
-  if (tampilWilayah) d.appendChild(el('p', '', a.Wilayah));
+  d.appendChild(el('p', '', a.Wilayah));
   if (a.NIP) d.appendChild(el('p', 'kn', 'NIP: ' + a.NIP));
+  if (a.Email) d.appendChild(el('p', 'kn', 'Email: ' + a.Email));
   if (a.WA) {
     var w = el('p', 'kn wa'), ik;
     if (a.WA_link) {
@@ -340,8 +341,8 @@ async function segarkanPanel() {
     $('pS').textContent = d.total + ' alumni' + (d.total > d.items.length ? ' (menampilkan ' + d.items.length + ' pertama)' : '');
     list.textContent = '';
     d.items.forEach(function (a) { list.appendChild(kartu(a, !S.kab)); });
-    if (d.items.some(function (x) { return (x.NIP || x.WA) && !x.kontakPenuh; })) {
-      list.insertBefore(el('div', 'hint', 'Nomor ditutup sebagian. Masuk sebagai Admin atau Pengajar untuk melihat NIP dan WhatsApp lengkap.'), list.firstChild);
+    if (d.items.some(function (x) { return (x.NIP || x.Email || x.WA) && !x.kontakPenuh; })) {
+      list.insertBefore(el('div', 'hint', 'Data kontak ditutup sebagian. Masuk sebagai Admin atau Pengajar untuk melihat NIP, email, dan WhatsApp lengkap.'), list.firstChild);
     }
     if (!d.items.length) list.appendChild(el('div', 'msg', 'Belum ada alumni pada pilihan ini.'));
   } catch (e) { if (my === token) { list.textContent = ''; list.appendChild(el('div', 'msg', 'Gagal memuat data alumni: ' + diagnosa(e))); } }

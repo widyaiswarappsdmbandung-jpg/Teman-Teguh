@@ -389,10 +389,18 @@ $('frm').addEventListener('submit', async function (e) {
   if (!tglISO) { $('err').textContent = '⚠️ Isi tanggal seperti: 20 November 2026.'; $('kTgl').focus(); return; }
   var btn = $('bSimpan'); btn.disabled = true; $('err').textContent = '';
   try {
-    await api('kakSimpan', { id: editId || undefined, tahun: Number($('kThn').value), bulan: Number($('kBln').value),
+    var hasil = await api('kakSimpan', { id: editId || undefined, tahun: Number($('kThn').value), bulan: Number($('kBln').value),
       kategori: $('kKat').value, jp: $('kJP').value, kegiatan: $('kKeg').value, materi: $('kMat').value,
       kelas: $('kKls').value, angkatan: $('kAng').value, kelompok: $('kKlp').value,
       tanggal: tglISO, tempat: $('kTmp').value, keterangan: $('kKet').value });
+    // Pastikan server benar-benar menyimpan Tanggal dan Angkatan
+    var cek = await api('kakDaftar', { tahun: Number($('kThn').value) });
+    var item = (cek.items || []).filter(function (x) { return hasil && x.ID_Kak === hasil.id; })[0];
+    if (item && (!item.Tanggal || ($('kAng').value && !item.Angkatan))) {
+      alert('Data tersimpan, tetapi Tanggal/Angkatan TIDAK disimpan oleh server.\n\n' +
+        'Versi server: ' + (cek.__versi || 'versi lama') + '\nSeharusnya: KAK-ANGKATAN-2026-12-27\n\n' +
+        'URL yang dipakai: …' + API_URL.slice(-60));
+    }
     $('ov').classList.remove('on'); muat();
   } catch (x) { $('err').textContent = x.message; }
   btn.disabled = false;
